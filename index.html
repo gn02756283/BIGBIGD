@@ -448,6 +448,204 @@ input,select{font-family:inherit;color:inherit}
 .pbtn:hover{border-color:var(--gold);background:rgba(201,169,110,.15);color:#fff;transform:translateY(-1px)}
 .pbtn:active{transform:translateY(0)}
 
+
+/* 升級版大堂（容納 20 隻動物/昆蟲選單） */
+.home-card{width:min(600px,94vw);max-height:94vh;overflow-y:auto;padding:30px 36px 26px}
+.home-card::-webkit-scrollbar{width:6px}.home-card::-webkit-scrollbar-thumb{background:rgba(201,169,110,.25);border-radius:3px}
+.home-card .logo{width:76px;height:76px;margin-bottom:10px}
+.home-card .title{font-size:38px}
+.home-card .sub{margin:6px 0 18px;font-size:14px}
+.home-card .field{margin:0 auto 16px}
+.home-card .home-actions{margin-top:18px;gap:10px}
+.home-card .foot{margin-top:16px}
+
+/* 動物角色網格選擇器 */
+.ava-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:224px;overflow-y:auto;padding:4px 4px 4px 2px}
+.ava-grid::-webkit-scrollbar{width:6px}.ava-grid::-webkit-scrollbar-thumb{background:rgba(201,169,110,.28);border-radius:3px}
+@media (max-width:520px){.ava-grid{grid-template-columns:repeat(4,1fr)}}
+.ava-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.02);transition:all .16s;cursor:pointer}
+.ava-opt:hover{border-color:rgba(232,211,163,.55);background:rgba(201,169,110,.08);transform:translateY(-2px)}
+.ava-opt.on{border-color:var(--gold2);background:rgba(201,169,110,.18);box-shadow:0 0 0 1px rgba(232,211,163,.35),0 6px 16px rgba(0,0,0,.4)}
+.ava-opt svg{width:40px;height:40px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.ava-opt em{font-style:normal;font-size:12px;color:var(--mute);letter-spacing:.04em;white-space:nowrap}
+.ava-opt.on em{color:var(--gold2);font-weight:600}
+
+/* 頭像動物 SVG 同細緻反應系統 */
+.ava{overflow:visible}
+.ava .ava-art{width:84%;height:84%;display:block;position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));
+  transform-origin:50% 60%;animation:avaIdle 3.2s ease-in-out infinite}
+.ava.lg .ava-art{width:86%;height:86%}
+.ava .ava-badge{position:absolute;top:-10px;right:-10px;z-index:4;font-size:20px;line-height:1;pointer-events:none;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));animation:badgePop .35s cubic-bezier(.2,1.5,.4,1)}
+.ava.lg .ava-badge{font-size:24px;top:-10px;right:-10px}
+.ava .ava-stars{position:absolute;inset:-10px;z-index:4;pointer-events:none;display:grid;place-items:start center;
+  font-size:19px;animation:spinStars .85s linear infinite}
+.ava .ava-flash{position:absolute;inset:-3px;border-radius:50%;pointer-events:none;z-index:3;
+  box-shadow:0 0 0 3px #ff5e73,0 0 22px rgba(255,94,115,.9);animation:bonkFlash .55s ease-out forwards}
+
+/* 各種角色動態反應動畫 */
+@keyframes avaIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.02)}}
+@keyframes badgePop{from{opacity:0;transform:scale(.3) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes spinStars{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes bonkFlash{0%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(1.4)}}
+
+.ava.m-turn .ava-art{animation:avaThink 1.7s ease-in-out infinite}
+@keyframes avaThink{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(6deg) translateY(-3px) scale(1.05)}}
+
+.ava.m-music .ava-art{animation:avaBob .62s ease-in-out infinite}
+@keyframes avaBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg) scale(1.04)}}
+
+.ava.m-pass .ava-art{animation:avaPass .5s ease forwards;filter:saturate(.55) brightness(.8)}
+@keyframes avaPass{0%{transform:translateY(0)}40%{transform:translateY(4px) scale(.94) rotate(-8deg)}100%{transform:translateY(2px) scale(.95) rotate(-5deg)}}
+
+.ava.m-play .ava-art{animation:avaHop .48s cubic-bezier(.2,1.5,.4,1)}
+@keyframes avaHop{0%{transform:scale(1)}35%{transform:translateY(-10px) scale(1.16) rotate(-4deg)}65%{transform:translateY(2px) scale(.94)}100%{transform:scale(1)}}
+
+.ava.m-hype .ava-art{animation:avaHype .85s cubic-bezier(.2,1.4,.4,1) infinite}
+.ava.m-hype{box-shadow:0 0 0 2px var(--gold2),0 0 28px rgba(240,196,95,.85)!important}
+@keyframes avaHype{0%,100%{transform:scale(1.04) rotate(-6deg) translateY(-2px)}50%{transform:scale(1.18) rotate(6deg) translateY(-8px)}}
+
+.ava.m-talk .ava-art{animation:avaTalk .24s ease-in-out infinite}
+@keyframes avaTalk{0%,100%{transform:scale(1,1) translateY(0)}50%{transform:scale(1.08,.92) translateY(-4px)}}
+
+.ava.m-emoji .ava-art{animation:avaWiggle .55s ease-in-out 2}
+@keyframes avaWiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-12deg) scale(1.12)}75%{transform:rotate(12deg) scale(1.12)}}
+
+.ava.m-throw .ava-art{animation:avaThrow .42s cubic-bezier(.2,1.2,.3,1)}
+@keyframes avaThrow{0%{transform:scale(1)}30%{transform:translateX(-6px) rotate(-14deg) scale(.92)}65%{transform:translateX(8px) rotate(16deg) scale(1.14)}100%{transform:scale(1)}}
+
+.ava.m-bonk .ava-art{animation:avaBonk .65s cubic-bezier(.36,.07,.19,.97) both}
+.ava.m-bonk{box-shadow:0 0 0 2px #ff6276,0 0 26px rgba(255,98,118,.8)!important}
+@keyframes avaBonk{
+  0%{transform:scale(1)}
+  15%{transform:scale(1.26,.7) translateY(7px) rotate(-14deg)}
+  35%{transform:scale(.85,1.18) translateY(-5px) rotate(14deg)}
+  55%{transform:scale(1.12,.88) translateY(3px) rotate(-10deg)}
+  75%{transform:scale(.95,1.06) rotate(6deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+
+.ava.m-rich .ava-art{animation:avaRich .55s ease-in-out 2}
+.ava.m-rich{box-shadow:0 0 0 2px #f5d88b,0 0 24px rgba(245,216,139,.7)!important}
+@keyframes avaRich{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.14)}}
+
+.ava.m-danger .ava-art{animation:avaDanger .9s ease-in-out infinite}
+.ava.m-danger{box-shadow:0 0 0 2px #ff6d4d,0 0 22px rgba(255,109,77,.65)!important}
+@keyframes avaDanger{0%,100%{transform:scale(1.03)}50%{transform:scale(1.11) translateY(-3px)}}
+
+.ava.m-nervous .ava-art{animation:avaNerv .28s linear infinite}
+@keyframes avaNerv{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+
+.ava.m-win .ava-art{animation:avaWin .75s ease-in-out infinite}
+.ava.m-win{box-shadow:0 0 0 2px var(--gold2),0 0 32px rgba(232,211,163,.85)!important}
+@keyframes avaWin{0%,100%{transform:translateY(0) rotate(-4deg) scale(1.04)}50%{transform:translateY(-9px) rotate(4deg) scale(1.14)}}
+
+.ava.m-fried .ava-art{animation:avaFried 1.1s ease-in-out infinite;filter:sepia(.5) brightness(.75) contrast(1.15)}
+@keyframes avaFried{0%,100%{transform:rotate(-8deg) translateY(2px)}50%{transform:rotate(8deg) translateY(4px) scale(.95)}}
+
+/* 籌碼掟頭互動 UI 與特效 */
+.plate.targetable{cursor:pointer}
+.plate.targetable:hover{border-color:rgba(232,211,163,.75);box-shadow:0 0 0 1px rgba(232,211,163,.25),0 12px 36px rgba(0,0,0,.55)}
+.plate .throw-hint{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.12em;
+  background:#0d1c17;border:1px solid var(--line);color:var(--gold2);padding:1px 9px;border-radius:999px;opacity:0;transition:opacity .16s;pointer-events:none;white-space:nowrap}
+.plate.targetable:hover .throw-hint{opacity:1}
+.throw-pop{position:absolute;z-index:38;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:244px;
+  background:var(--glass2);border:1px solid var(--gold);border-radius:14px;padding:11px 12px;backdrop-filter:blur(12px);
+  box-shadow:0 22px 55px rgba(0,0,0,.78);animation:bubMe .18s cubic-bezier(.2,1.3,.4,1);cursor:default}
+.plate[data-rel="1"] .throw-pop{left:0;transform:none}
+.plate[data-rel="3"] .throw-pop{left:auto;right:0;transform:none}
+.throw-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gold2);letter-spacing:.08em;margin-bottom:8px}
+.throw-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tchip-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--ivory);font-size:14px;font-weight:600;transition:all .15s}
+.tchip-btn:hover:not(:disabled){border-color:var(--gold2);background:rgba(201,169,110,.18);transform:translateY(-2px)}
+.tchip-btn:disabled{opacity:.3;cursor:not-allowed}
+.tchip-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:13px;font-weight:700;
+  border:2px dashed rgba(255,255,255,.75);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.tchip-dot.v1{background:#e9e2d0;color:#1d2b45;border-color:#3d5f9c}
+.tchip-dot.v5{background:#a52b3e;color:#fff}
+.tchip-dot.v10{background:#cfa652;color:#1b1408;border-color:#fff3cf}
+.throw-warn{margin-top:7px;font-size:12px;color:#f09da9;text-align:center;letter-spacing:.06em}
+
+.bonk-txt{position:fixed;z-index:48;pointer-events:none;font-family:var(--cn);font-weight:700;font-size:28px;
+  color:#ffe38f;text-shadow:0 3px 12px rgba(0,0,0,.9),0 0 16px rgba(255,107,125,.85);
+  transform:translate(-50%,-50%);animation:bonkPop .85s cubic-bezier(.18,1.35,.35,1) forwards}
+@keyframes bonkPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-14deg)}
+  25%{opacity:1;transform:translate(-50%,-85%) scale(1.22) rotate(8deg)}
+  100%{opacity:0;transform:translate(-50%,-150%) scale(.95) rotate(0deg)}
+}
+.delta-float{position:fixed;z-index:48;pointer-events:none;font-family:var(--serif);font-weight:700;font-size:24px;
+  transform:translate(-50%,-50%);text-shadow:0 2px 10px rgba(0,0,0,.9);animation:deltaUp 1.2s ease-out forwards}
+.delta-float.plus{color:#9ff0c8}
+.delta-float.minus{color:#ff8f9e}
+@keyframes deltaUp{0%{opacity:0;transform:translate(-50%,-20%) scale(.7)}20%{opacity:1;transform:translate(-50%,-55%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-155%) scale(1)}}
+
+/* Emoji 系統 */
+.actions{grid-template-columns:245px 1fr auto}
+.btns{gap:8px}
+.btns .btn.lg{min-width:96px;padding:0 22px}
+.btns .btn.gold{min-width:110px}
+.btns .btn.icon-lg{height:52px;padding:0 15px;font-size:22px;border-radius:12px;min-width:54px}
+.emoji-wrap{position:relative}
+.emoji-pop{position:absolute;bottom:calc(100% + 12px);right:0;z-index:35;width:276px;
+  background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:11px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;backdrop-filter:blur(12px);
+  box-shadow:0 24px 60px rgba(0,0,0,.72);animation:bubMe .2s cubic-bezier(.2,1.2,.4,1)}
+.ebtn{height:48px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  font-size:27px;display:grid;place-items:center;transition:all .14s}
+.ebtn:hover{border-color:var(--gold);background:rgba(201,169,110,.18);transform:scale(1.12)}
+.ebtn:active{transform:scale(.95)}
+.fx-emoji{position:fixed;z-index:48;pointer-events:none;font-size:54px;line-height:1;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.65));
+  animation:emojiFly 2.1s cubic-bezier(.2,1.25,.35,1) forwards}
+@keyframes emojiFly{
+  0%{opacity:0;transform:translate(-50%,-10%) scale(.3) rotate(-12deg)}
+  16%{opacity:1;transform:translate(-50%,-80%) scale(1.22) rotate(10deg)}
+  30%{transform:translate(-50%,-92%) scale(1.0) rotate(-6deg)}
+  48%{transform:translate(-50%,-100%) scale(1.06) rotate(4deg)}
+  82%{opacity:1;transform:translate(-50%,-125%) scale(1) rotate(0deg)}
+  100%{opacity:0;transform:translate(-50%,-175%) scale(.88)}
+}
+
+/* 點歌機（YouTube 同步點歌） */
+.btn.jb-btn{gap:6px;max-width:240px}
+.jb-title-snip{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold2);font-size:13px}
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:13px;vertical-align:middle}
+.eq-bars i{display:block;width:2.5px;background:var(--gold2);border-radius:2px;animation:eq .7s ease-in-out infinite alternate}
+.eq-bars i:nth-child(2){animation-delay:.2s}.eq-bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{from{height:3px}to{height:13px}}
+
+#jb-panel{position:fixed;top:66px;right:18px;z-index:49;width:min(380px,92vw);max-height:calc(100vh - 84px);
+  background:linear-gradient(180deg,rgba(14,29,24,.96),rgba(8,17,14,.97));border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);backdrop-filter:blur(14px);display:flex;flex-direction:column;overflow:hidden;
+  transition:opacity .2s,transform .2s}
+#jb-panel.closed{opacity:0;pointer-events:none;transform:translateY(-10px) scale(.97);position:fixed;right:-9999px;top:66px}
+.jb-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.jb-head h4{font-size:16px;letter-spacing:.18em;color:var(--gold2);font-weight:600}
+.jb-body{padding:12px 14px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:11px}
+.jb-body::-webkit-scrollbar{width:6px}.jb-body::-webkit-scrollbar-thumb{background:rgba(201,169,110,.25);border-radius:3px}
+.jb-video-box{position:relative;width:100%;aspect-ratio:16/9;background:#040a08;border-radius:10px;overflow:hidden;border:1px solid var(--line2)}
+.jb-video-box iframe{width:100%;height:100%;border:0;display:block}
+.jb-empty-vid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-size:14px;letter-spacing:.12em;pointer-events:none}
+.jb-now{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(201,169,110,.08);border:1px solid var(--line2)}
+.jb-now-info{min-width:0;flex:1}
+.jb-now-t{font-size:14px;font-weight:600;color:var(--ivory);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb-now-by{font-size:12px;color:var(--mute);margin-top:2px}
+.jb-ctrl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.jb-vol{flex:1;accent-color:var(--gold);cursor:pointer}
+.jb-form{display:flex;flex-direction:column;gap:7px;padding-top:4px;border-top:1px solid var(--line2)}
+.jb-row{display:flex;gap:7px}
+.jb-inp{flex:1;height:36px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:14px;outline:none;color:var(--ivory)}
+.jb-inp:focus{border-color:var(--gold)}
+.jb-q{display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto}
+.jb-item{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:13px}
+.jb-item .idxn{font-family:var(--serif);color:var(--gold);font-weight:700;width:18px;text-align:center;flex:none}
+.jb-item .jt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jb-item .jb-by{color:var(--mute);font-size:12px;flex:none;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jb-unlock{background:linear-gradient(180deg,#efdcae,#b98d48);color:#1b1408;font-weight:700;border-radius:9px;padding:7px 12px;font-size:13px;text-align:center;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -456,6 +654,26 @@ input,select{font-family:inherit;color:inherit}
 <section id="room" class="screen"></section>
 <section id="game" class="screen"></section>
 <div id="modal"></div>
+<div id="jb-panel" class="closed">
+  <div class="jb-head"><h4>🎵 私人點歌機 · YouTube</h4><button class="btn sm ghost" data-act="toggleJB">收埋</button></div>
+  <div class="jb-body">
+    <div class="jb-video-box"><div id="yt-player"></div><div id="jb-empty-vid" class="jb-empty-vid"><span>貼上 YouTube 連結即可全場同步播歌</span></div></div>
+    <div id="jb-status"></div>
+    <div class="jb-ctrl">
+      <button class="btn sm" id="jb-mute-btn" data-act="jbMute">🔊 音量</button>
+      <input type="range" class="jb-vol" id="jb-vol" min="0" max="100" value="45">
+      <span id="jb-vol-txt" style="min-width:34px;text-align:right">45%</span>
+    </div>
+    <div class="jb-form">
+      <div class="jb-row">
+        <input id="jb-url" class="jb-inp" placeholder="貼上 YouTube 連結（支援 youtu.be / shorts）">
+        <button class="btn gold sm" style="height:36px;padding:0 14px" data-act="jbAdd">點歌</button>
+      </div>
+      <input id="jb-ctitle" class="jb-inp" style="height:32px;font-size:13px" maxlength="48" placeholder="歌名（可留空，會自動抓取）">
+    </div>
+    <div id="jb-queue-box"></div>
+  </div>
+</div>
 <div id="toasts"></div>
 <div id="reconnect" class="reconnect"><div class="spin"></div><p>連線中斷，正在重新連接…</p></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -664,7 +882,8 @@ input,select{font-family:inherit;color:inherit}
       seats: [null, null, null, null], phase: 'lobby',
       hands: [[], [], [], []], turn: -1, table: null, lastTable: null,
       passed: [false, false, false, false], firstPlay: false, roundNo: 0,
-      log: [], played: [], lastResult: null, lastWinner: -1, history: []
+      log: [], played: [], lastResult: null, lastWinner: -1, history: [],
+      jukebox: { current: null, queue: [] }
     };
   }
 
@@ -804,7 +1023,7 @@ input,select{font-family:inherit;color:inherit}
 
   function publicSeat(p) {
     return p && {
-      name: p.name, color: p.color, isBot: p.isBot, chips: p.chips, rebuys: p.rebuys,
+      name: p.name, color: p.color, avatar: p.avatar || 'shiba', isBot: p.isBot, chips: p.chips, rebuys: p.rebuys,
       connected: p.connected, stats: p.stats, host: !!p.host
     };
   }
@@ -815,7 +1034,11 @@ input,select{font-family:inherit;color:inherit}
       seats: S.seats.map(publicSeat), counts: S.hands.map(h => h.length),
       hand: seat >= 0 ? [...S.hands[seat]] : [],
       table: S.table, lastTable: S.lastTable, passed: S.passed, firstPlay: S.firstPlay,
-      log: S.log.slice(-80), played: S.played, lastResult: S.lastResult, history: S.history.slice(-40)
+      log: S.log.slice(-80), played: S.played, lastResult: S.lastResult, history: S.history.slice(-40),
+      jukebox: S.jukebox ? {
+        current: S.jukebox.current ? Object.assign({}, S.jukebox.current, { seekSec: Math.max(0, Math.floor((Date.now() - (S.jukebox.current.startedAt || Date.now())) / 1000)) }) : null,
+        queue: S.jukebox.queue.slice(0, 20)
+      } : { current: null, queue: [] }
     };
   }
 
@@ -859,6 +1082,32 @@ input,select{font-family:inherit;color:inherit}
   const COLORS = { gold: '#c9a96e', wine: '#a33447', jade: '#3f8f74', sapphire: '#4065a8', ivory: '#d8cfb8', amethyst: '#7f5ca3' };
   const BOT_NAMES = ['沈小姐', '老陳', 'Sir Lee', 'Madame Ho', '阿祖', '雅各', '周太', 'Mr. Kwan'];
   const BOT_COLORS = ['jade', 'sapphire', 'amethyst', 'wine', 'ivory', 'gold'];
+  const EMOJIS = ['😂', '🤣', '😡', '🤬', '😭', '😱', '🤯', '🔥', '💩', '🤡', '🤑', '😎', '🙏', '👏', '💀', '🫶'];
+  const AVATARS = [
+    { id: 'shiba', name: '柴犬', svg: '<path d="M12 26L17 8l12 11zM52 26L47 8 35 19z" fill="#d98b3c"/><path d="M16 23l3-10 7 7zM48 23l-3-10-7 7z" fill="#f7dec2"/><circle cx="32" cy="36" r="20" fill="#e59a47"/><path d="M14 40c2 11 10 17 18 17s16-6 18-17c-5-2-9 2-12 2s-4-4-6-4-3 4-6 4-7-4-12-2z" fill="#fbf0de"/><circle cx="24" cy="31" r="2.6" fill="#231810"/><circle cx="40" cy="31" r="2.6" fill="#231810"/><circle cx="22" cy="26" r="2" fill="#fbf0de"/><circle cx="42" cy="26" r="2" fill="#fbf0de"/><ellipse cx="32" cy="39" rx="4.2" ry="3" fill="#231810"/><path d="M27 45q5 4 10 0" stroke="#231810" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { id: 'cat', name: '肥貓', svg: '<path d="M13 28L16 10l13 10zM51 28L48 10 35 20z" fill="#f0a85c"/><path d="M17 24l2-9 7 6zM47 24l-2-9-7 6z" fill="#f2a6b3"/><ellipse cx="32" cy="37" rx="21" ry="18" fill="#f5b971"/><path d="M28 19h8l-2 7h-4zM13 33h7M44 33h7" stroke="#c97a2e" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="10" ry="7" fill="#fff3e2"/><circle cx="23" cy="34" r="2.7" fill="#1e1714"/><circle cx="41" cy="34" r="2.7" fill="#1e1714"/><polygon points="29,39 35,39 32,42" fill="#e07a8b"/><path d="M27 44q2.5 3 5 0q2.5 3 5 0" stroke="#3b261c" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M8 39l9 1M8 44l9-1M56 39l-9 1M56 44l-9-1" stroke="#6b4b32" stroke-width="1.5" stroke-linecap="round"/>' },
+    { id: 'capybara', name: '水豚', svg: '<circle cx="17" cy="21" r="5" fill="#7c563a"/><circle cx="47" cy="21" r="5" fill="#7c563a"/><rect x="13" y="19" width="38" height="35" rx="16" fill="#a67954"/><rect x="19" y="34" width="26" height="19" rx="9" fill="#825b3d"/><path d="M21 31h7M36 31h7" stroke="#241710" stroke-width="2.8" stroke-linecap="round"/><circle cx="28" cy="41" r="1.7" fill="#241710"/><circle cx="36" cy="41" r="1.7" fill="#241710"/><path d="M32 43v4m-5 1q5 3 10 0" stroke="#241710" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="14" r="6.5" fill="#f29829"/><path d="M32 7c2-2 5-1 5 1-2 1-4 1-5-1z" fill="#4b9c57"/>' },
+    { id: 'panda', name: '熊貓', svg: '<circle cx="15" cy="17" r="7.5" fill="#1f2024"/><circle cx="49" cy="17" r="7.5" fill="#1f2024"/><circle cx="32" cy="36" r="21" fill="#f6f3eb"/><ellipse cx="22" cy="34" rx="6.5" ry="7.8" transform="rotate(-18 22 34)" fill="#1f2024"/><ellipse cx="42" cy="34" rx="6.5" ry="7.8" transform="rotate(18 42 34)" fill="#1f2024"/><circle cx="23" cy="33" r="2.1" fill="#fff"/><circle cx="41" cy="33" r="2.1" fill="#fff"/><ellipse cx="32" cy="42" rx="4.2" ry="2.8" fill="#1f2024"/><path d="M27 47q5 3.5 10 0" stroke="#1f2024" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { id: 'tiger', name: '老虎', svg: '<circle cx="15" cy="18" r="7" fill="#e6842c"/><circle cx="49" cy="18" r="7" fill="#e6842c"/><circle cx="15" cy="18" r="3.5" fill="#f8d8b0"/><circle cx="49" cy="18" r="3.5" fill="#f8d8b0"/><circle cx="32" cy="36" r="20" fill="#f08f33"/><path d="M25 18h14M27 22h10M32 16v10M13 33l6 2M13 38l5 1M51 33l-6 2M51 38l-5 1" stroke="#24150c" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="32" cy="44" rx="11" ry="8" fill="#fdf1dc"/><circle cx="23" cy="33" r="2.7" fill="#1f140c"/><circle cx="41" cy="33" r="2.7" fill="#1f140c"/><polygon points="28,39 36,39 32,43" fill="#c74e5c"/><path d="M27 46q2.5 3 5 0q2.5 3 5 0" stroke="#24150c" stroke-width="1.9" fill="none"/>' },
+    { id: 'fox', name: '狐狸', svg: '<path d="M10 29L15 7l15 14zM54 29L49 7 34 21z" fill="#e0652b"/><path d="M12 16l3-9 6 6zM52 16l-3-9-6 6z" fill="#291d19"/><path d="M10 34c0-10 10-16 22-16s22 6 22 16c0 12-12 20-22 22-10-2-22-10-22-22z" fill="#eb7334"/><path d="M10 36c6-2 13 3 22 18 9-15 16-20 22-18-1 11-12 18-22 20-10-2-21-9-22-20z" fill="#fbf3e6"/><circle cx="23" cy="34" r="2.6" fill="#1e1510"/><circle cx="41" cy="34" r="2.6" fill="#1e1510"/><ellipse cx="32" cy="47" rx="3.8" ry="2.8" fill="#1e1510"/>' },
+    { id: 'frog', name: '青蛙', svg: '<circle cx="20" cy="20" r="8.5" fill="#5fb865"/><circle cx="44" cy="20" r="8.5" fill="#5fb865"/><circle cx="20" cy="20" r="4.8" fill="#fff"/><circle cx="44" cy="20" r="4.8" fill="#fff"/><circle cx="20" cy="20" r="2.5" fill="#162116"/><circle cx="44" cy="20" r="2.5" fill="#162116"/><ellipse cx="32" cy="39" rx="22" ry="15" fill="#6ac770"/><ellipse cx="32" cy="45" rx="16" ry="8" fill="#c7ebb8"/><circle cx="17" cy="39" r="3.5" fill="#f08f99" opacity=".65"/><circle cx="47" cy="39" r="3.5" fill="#f08f99" opacity=".65"/><path d="M18 40q14 10 28 0" stroke="#1f4a24" stroke-width="2.4" fill="none" stroke-linecap="round"/>' },
+    { id: 'platypus', name: '鴨嘴獸', svg: '<ellipse cx="32" cy="31" rx="20" ry="17" fill="#3a8a86"/><circle cx="23" cy="27" r="3" fill="#fff"/><circle cx="41" cy="27" r="3" fill="#fff"/><circle cx="23.5" cy="27" r="1.7" fill="#121e1e"/><circle cx="40.5" cy="27" r="1.7" fill="#121e1e"/><path d="M16 37c0-5 7-7 16-7s16 2 16 7c0 10-5 18-16 18S16 47 16 37z" fill="#e69e45"/><ellipse cx="27" cy="37" rx="1.6" ry="1.1" fill="#6b3e12"/><ellipse cx="37" cy="37" rx="1.6" ry="1.1" fill="#6b3e12"/><path d="M22 46q10 5 20 0" stroke="#6b3e12" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { id: 'sloth', name: '樹懶', svg: '<circle cx="32" cy="35" r="21" fill="#8f7865"/><ellipse cx="32" cy="38" rx="17" ry="14" fill="#efe2cf"/><ellipse cx="21" cy="35" rx="6.5" ry="4.8" transform="rotate(-14 21 35)" fill="#635042"/><ellipse cx="43" cy="35" rx="6.5" ry="4.8" transform="rotate(14 43 35)" fill="#635042"/><path d="M18 35q3 2 6 0M40 35q3 2 6 0" stroke="#1e1510" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="4" ry="2.6" fill="#3d2e24"/><path d="M26 46q6 4 12 0" stroke="#3d2e24" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { id: 'pangolin', name: '穿山甲', svg: '<path d="M12 34c0-13 9-22 20-22s20 9 20 22l-6 14H18z" fill="#8c6239"/><path d="M22 15l10 8 10-8M15 24l9 8 8-7 8 7 9-8M17 34l8 6 7-5 7 5 8-6" stroke="#d9b27c" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M21 36c0-5 5-8 11-8s11 3 11 8c0 9-5 19-11 19s-11-10-11-19z" fill="#d9ba91"/><circle cx="25" cy="37" r="2.3" fill="#21160d"/><circle cx="39" cy="37" r="2.3" fill="#21160d"/><ellipse cx="32" cy="51" rx="3.4" ry="2.2" fill="#21160d"/>' },
+    { id: 'axolotl', name: '六角恐龍', svg: '<path d="M14 25L4 19M12 34L2 34M14 43L5 48M50 25l10-6M52 34h10M50 43l9 5" stroke="#d94e73" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="32" cy="35" rx="20" ry="17" fill="#f7b5c8"/><circle cx="22" cy="33" r="2.6" fill="#26141a"/><circle cx="42" cy="33" r="2.6" fill="#26141a"/><circle cx="18" cy="39" r="3.2" fill="#ed7e9d" opacity=".6"/><circle cx="46" cy="39" r="3.2" fill="#ed7e9d" opacity=".6"/><path d="M24 41q8 6 16 0" stroke="#7d2c44" stroke-width="2.2" fill="none" stroke-linecap="round"/>' },
+    { id: 'owl', name: '貓頭鷹', svg: '<path d="M13 24L11 10l13 8zM51 24l2-14-13 8z" fill="#75563d"/><circle cx="32" cy="36" r="20" fill="#8f6b4e"/><circle cx="23" cy="33" r="9" fill="#f2e6cf" stroke="#5c412c" stroke-width="2"/><circle cx="41" cy="33" r="9" fill="#f2e6cf" stroke="#5c412c" stroke-width="2"/><circle cx="23" cy="33" r="4.5" fill="#e8a92c"/><circle cx="41" cy="33" r="4.5" fill="#e8a92c"/><circle cx="23" cy="33" r="2.3" fill="#17130e"/><circle cx="41" cy="33" r="2.3" fill="#17130e"/><polygon points="28,39 36,39 32,48" fill="#e69e28"/>' },
+    { id: 'shoebill', name: '鯨頭鸛', svg: '<path d="M26 14l4-7 2 6 5-6-1 8 5-3-4 7z" fill="#697d8c"/><ellipse cx="32" cy="27" rx="17" ry="14" fill="#7c93a3"/><circle cx="23" cy="24" r="4.2" fill="#f2df6d"/><circle cx="41" cy="24" r="4.2" fill="#f2df6d"/><circle cx="23" cy="24" r="2" fill="#141a1f"/><circle cx="41" cy="24" r="2" fill="#141a1f"/><path d="M18 22h10M36 22h10" stroke="#4d606e" stroke-width="2.2"/><path d="M17 31c0-3 6-4 15-4s15 1 15 4c0 14-5 24-15 25-10-1-15-11-15-25z" fill="#d9c6a3" stroke="#8c7a5b" stroke-width="1.5"/><path d="M32 29v24" stroke="#9e8b6a" stroke-width="1.5"/><circle cx="32" cy="54" r="2.4" fill="#6b5c42"/>' },
+    { id: 'octopus', name: '八爪魚', svg: '<path d="M15 42c-5 4-6 10-2 12 3 1 5-2 6-5M24 46c-2 6 0 11 4 11 3 0 4-3 4-7M40 46c2 6 0 11-4 11-3 0-4-3-4-7M49 42c5 4 6 10 2 12-3 1-5-2-6-5" stroke="#d94e5a" stroke-width="5.5" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="28" rx="19" ry="18" fill="#e85d68"/><circle cx="24" cy="31" r="4.4" fill="#fff"/><circle cx="40" cy="31" r="4.4" fill="#fff"/><circle cx="24.5" cy="31" r="2.3" fill="#1e1014"/><circle cx="39.5" cy="31" r="2.3" fill="#1e1014"/><ellipse cx="32" cy="39" rx="3.2" ry="2.2" fill="#8c232d"/>' },
+    { id: 'beetle', name: '獨角仙', svg: '<path d="M32 26V12m0 4l-7-8m7 8l7-8" stroke="#3d2219" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="32" cy="39" rx="18" ry="16" fill="#5c3324"/><path d="M16 39h32" stroke="#2e1810" stroke-width="2"/><path d="M22 30q10-4 20 0" stroke="#9e6b54" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="22" cy="35" r="3" fill="#fff"/><circle cx="42" cy="35" r="3" fill="#fff"/><circle cx="22" cy="35" r="1.5" fill="#170c08"/><circle cx="42" cy="35" r="1.5" fill="#170c08"/>' },
+    { id: 'mantis', name: '螳螂', svg: '<path d="M26 22C21 12 14 9 9 11M38 22C43 12 50 9 55 11" stroke="#85cf48" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="15,24 49,24 32,52" fill="#7bc942" stroke="#539426" stroke-width="1.5" stroke-linejoin="round"/><circle cx="17" cy="27" r="7" fill="#a8e85c" stroke="#47821f" stroke-width="1.5"/><circle cx="47" cy="27" r="7" fill="#a8e85c" stroke="#47821f" stroke-width="1.5"/><circle cx="17" cy="27" r="2.4" fill="#1b2b10"/><circle cx="47" cy="27" r="2.4" fill="#1b2b10"/><path d="M28 42q4 3 8 0" stroke="#2d5414" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { id: 'bee', name: '蜜蜂', svg: '<ellipse cx="14" cy="26" rx="9" ry="5.5" transform="rotate(-24 14 26)" fill="#d6f0ff" opacity=".82"/><ellipse cx="50" cy="26" rx="9" ry="5.5" transform="rotate(24 50 26)" fill="#d6f0ff" opacity=".82"/><path d="M25 19c-2-6-6-8-9-7M39 19c2-6 6-8 9-7" stroke="#241b10" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="32" cy="36" r="18" fill="#f5c636"/><path d="M15 33h34M16 42h32" stroke="#261c10" stroke-width="4.5"/><circle cx="25" cy="28" r="2.6" fill="#1c140a"/><circle cx="39" cy="28" r="2.6" fill="#1c140a"/><path d="M28 32q4 3 8 0" stroke="#1c140a" stroke-width="1.8" fill="none"/>' },
+    { id: 'ladybug', name: '瓢蟲', svg: '<path d="M26 17l-5-7M38 17l5-7" stroke="#1f1f24" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="22" r="10" fill="#1f1f24"/><circle cx="28" cy="20" r="2.2" fill="#fff"/><circle cx="36" cy="20" r="2.2" fill="#fff"/><circle cx="32" cy="39" r="18" fill="#d9323d"/><path d="M32 21v36" stroke="#1f1f24" stroke-width="2.4"/><circle cx="22" cy="34" r="3.4" fill="#1f1f24"/><circle cx="42" cy="34" r="3.4" fill="#1f1f24"/><circle cx="24" cy="46" r="3" fill="#1f1f24"/><circle cx="40" cy="46" r="3" fill="#1f1f24"/>' },
+    { id: 'moth', name: '月神蛾', svg: '<path d="M32 34C18 14 4 18 6 33c1 9 11 12 26 7M32 34c14-20 28-16 26-1-1 9-11 12-26 7" fill="#7fd6b0" stroke="#479674" stroke-width="1.4"/><circle cx="15" cy="31" r="2.8" fill="#f5d57a"/><circle cx="49" cy="31" r="2.8" fill="#f5d57a"/><path d="M26 24c-4-8-9-11-13-10M38 24c4-8 9-11 13-10" stroke="#e6c065" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="37" rx="10" ry="14" fill="#f5eedc"/><circle cx="28" cy="33" r="2.2" fill="#211c14"/><circle cx="36" cy="33" r="2.2" fill="#211c14"/>' },
+    { id: 'roach', name: '曱甴', svg: '<path d="M26 22C18 8 8 6 4 14M38 22C46 8 56 6 60 14" stroke="#592e16" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="39" rx="15" ry="18" fill="#7a3e1d"/><ellipse cx="32" cy="29" rx="13" ry="9" fill="#9c5429"/><path d="M24 38q8 4 16 0M25 45q7 3 14 0" stroke="#542811" stroke-width="1.8" fill="none"/><circle cx="26" cy="27" r="3.5" fill="#fff"/><circle cx="38" cy="27" r="3.5" fill="#fff"/><circle cx="27" cy="27" r="1.8" fill="#1a0c04"/><circle cx="37" cy="27" r="1.8" fill="#1a0c04"/><path d="M27 33q5 3 10 0" stroke="#2e1406" stroke-width="2" fill="none" stroke-linecap="round"/>' }
+  ];
+  const AVATAR_MAP = Object.fromEntries(AVATARS.map(a => [a.id, a]));
+  const avObj = id => AVATAR_MAP[id] || AVATARS[0];
+  const avSvg = id => `<svg viewBox="0 0 64 64" class="ava-art" aria-hidden="true">${avObj(id).svg}</svg>`;
   const PHRASES = [
     '屌你老母！快啲出牌啦！',
     '黐撚線，咁都俾你拎到！',
@@ -886,9 +1135,9 @@ input,select{font-family:inherit;color:inherit}
   };
   let tabToken = null;
   try { tabToken = sessionStorage.getItem('d2.token'); if (!tabToken) { tabToken = rid(14); sessionStorage.setItem('d2.token', tabToken); } } catch (e) { tabToken = rid(14); }
-  const profile = Object.assign({ name: '', color: 'gold' }, store.get('d2.profile', {}));
-  const settings = Object.assign({ sound: true, autoPass: false, skipDeal: false, sort: 'rank' }, store.get('d2.settings', {}));
-  const saveProfile = () => store.set('d2.profile', { name: profile.name, color: profile.color });
+  const profile = Object.assign({ name: '', color: 'gold', avatar: 'shiba' }, store.get('d2.profile', {}));
+  const settings = Object.assign({ sound: true, autoPass: false, skipDeal: false, sort: 'rank', bgmVol: 45, bgmMute: false }, store.get('d2.settings', {}));
+  const saveProfile = () => store.set('d2.profile', { name: profile.name, color: profile.color, avatar: profile.avatar });
   const saveSettings = () => store.set('d2.settings', settings);
 
   /* ---------- 聲效（WebAudio 合成） ---------- */
@@ -952,6 +1201,16 @@ input,select{font-family:inherit;color:inherit}
       });
       this.noise(0.24, 3400, 1.2, 0.22, 0.08);
     },
+    bonk() {
+      this.boom(260, 75, 0.16, 0.55);
+      this.noise(0.08, 1300, 0.8, 0.55);
+      this.tone(1850, 0.14, 0.08, 'triangle', 0.04);
+      this.chip(3);
+    },
+    emojiPop() {
+      this.boom(340, 680, 0.11, 0.16);
+      this.tone(880, 0.14, 0.05, 'sine', 0.05);
+    },
     vibrate(pat) { try { if (navigator.vibrate) navigator.vibrate(pat); } catch (e) { } },
     speak(text, seat) {
       if (!settings.sound || !('speechSynthesis' in window)) return;
@@ -1013,9 +1272,187 @@ input,select{font-family:inherit;color:inherit}
     return id ? new Peer(id, { debug: 0 }) : new Peer({ debug: 0 });
   }
 
+  
+  /* ---------- YouTube 同步點歌機 ---------- */
+  function parseYT(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return null;
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    try {
+      const u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s);
+      const h = u.hostname.replace(/^www\./, '').replace(/^m\./, '');
+      if (h === 'youtu.be') { const id = u.pathname.slice(1).split('/')[0]; if (/^[A-Za-z0-9_-]{11}$/.test(id)) return id; }
+      if (h.endsWith('youtube.com')) {
+        const v = u.searchParams.get('v'); if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        const m = u.pathname.match(/\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+        if (m) return m[1];
+      }
+    } catch (e) { }
+    const m2 = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+    return m2 ? m2[1] : null;
+  }
+
+  const JB = {
+    open: false, apiLoaded: false, ready: false, player: null,
+    curUid: null, curId: null, playing: false, blocked: false,
+    lastData: null, localTitles: {},
+    ensureAPI() {
+      if (this.apiLoaded) return;
+      this.apiLoaded = true;
+      window.onYouTubeIframeAPIReady = () => this.initPlayer();
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    },
+    initPlayer() {
+      if (this.player || typeof YT === 'undefined' || !YT.Player) return;
+      this.player = new YT.Player('yt-player', {
+        width: '100%', height: '100%',
+        playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: () => {
+            this.ready = true;
+            this.applyVol();
+            if (this.lastData) this.sync(this.lastData, true);
+          },
+          onStateChange: e => {
+            const st = e.data;
+            this.playing = st === 1;
+            if (st === 1) {
+              this.blocked = false;
+              try {
+                const vd = this.player.getVideoData && this.player.getVideoData();
+                if (vd && vd.title && this.curId) { this.localTitles[this.curId] = vd.title; }
+              } catch (x) { }
+              this.renderUI();
+              if (App.screen === 'game') { App.renderTop(); App.renderPlates(); }
+              else if (App.screen === 'room') App.renderRoom();
+            } else if (st === 0 && this.curUid) {
+              this.playing = false;
+              App.send({ t: 'songEnd', uid: this.curUid });
+            } else if (st === 2) {
+              this.playing = false;
+              if (App.screen === 'game') App.renderPlates();
+            }
+          },
+          onError: e => {
+            if (this.curUid) {
+              App.toast('此 YouTube 影片唔支援嵌入播放（版權限制），自動跳下一首', 'err');
+              App.send({ t: 'songErr', uid: this.curUid });
+            }
+          }
+        }
+      });
+    },
+    applyVol() {
+      if (!this.ready || !this.player) return;
+      try {
+        this.player.setVolume(settings.bgmVol);
+        if (settings.bgmMute) this.player.mute(); else this.player.unMute();
+      } catch (e) { }
+    },
+    sync(jb, force) {
+      this.lastData = jb || { current: null, queue: [] };
+      const cur = this.lastData.current;
+      const emp = $('#jb-empty-vid');
+      if (emp) emp.style.display = cur ? 'none' : 'flex';
+      if (cur) this.ensureAPI();
+      if (this.ready && this.player) {
+        if (!cur) {
+          if (this.curUid) { this.curUid = null; this.curId = null; this.playing = false; try { this.player.stopVideo(); } catch (e) { } }
+        } else if (force || cur.uid !== this.curUid) {
+          this.curUid = cur.uid; this.curId = cur.id;
+          this.applyVol();
+          try {
+            this.player.loadVideoById({ videoId: cur.id, startSeconds: cur.seekSec || 0 });
+            setTimeout(() => {
+              if (this.curUid === cur.uid && this.ready && this.player.getPlayerState) {
+                const st = this.player.getPlayerState();
+                if (st !== 1 && st !== 3) { this.blocked = true; this.renderUI(); if (App.screen === 'game') App.renderTop(); }
+              }
+            }, 1800);
+          } catch (e) { }
+        }
+      }
+      this.renderUI();
+    },
+    unlock() {
+      this.blocked = false;
+      this.ensureAPI();
+      if (this.ready && this.player) {
+        this.applyVol();
+        try { this.player.playVideo(); } catch (e) { }
+      }
+      this.renderUI();
+      if (App.screen === 'game') App.renderTop();
+    },
+    stop() {
+      this.curUid = null; this.curId = null; this.playing = false; this.blocked = false; this.lastData = null;
+      this.toggle(false);
+      if (this.ready && this.player) { try { this.player.stopVideo(); } catch (e) { } }
+    },
+    toggle(val) {
+      this.open = val == null ? !this.open : !!val;
+      const p = $('#jb-panel');
+      if (p) p.classList.toggle('closed', !this.open);
+      if (this.open) this.renderUI();
+    },
+    titleOf(song) {
+      if (!song) return '';
+      if (song.title && !song.title.startsWith('YouTube 影片')) return song.title;
+      return this.localTitles[song.id] || song.title || ('YouTube (' + song.id + ')');
+    },
+    async addFromForm() {
+      const inp = $('#jb-url'), ti = $('#jb-ctitle');
+      const raw = inp ? inp.value.trim() : '';
+      const id = parseYT(raw);
+      if (!id) { App.toast('請貼上有效嘅 YouTube 連結或影片 ID', 'err'); if (inp) inp.focus(); return; }
+      let title = ti ? ti.value.trim().slice(0, 48) : '';
+      if (inp) inp.value = '';
+      if (ti) ti.value = '';
+      if (!title) {
+        try {
+          const ctrl = new AbortController();
+          const to = setTimeout(() => ctrl.abort(), 2200);
+          const res = await fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { signal: ctrl.signal });
+          clearTimeout(to);
+          if (res.ok) { const j = await res.json(); if (j && j.title) title = String(j.title).slice(0, 56); }
+        } catch (e) { }
+      }
+      if (!title) title = 'YouTube 影片 (' + id + ')';
+      App.send({ t: 'songAdd', id, title });
+      this.ensureAPI();
+    },
+    renderUI() {
+      const stBox = $('#jb-status'), qBox = $('#jb-queue-box'); if (!stBox || !qBox) return;
+      const jb = this.lastData || { current: null, queue: [] };
+      const cur = jb.current, v = App.v, isHost = App.role === 'host';
+      const canSkip = cur && (isHost || (v && cur.seat === v.you));
+      stBox.innerHTML = `${this.blocked && cur ? `<button class="jb-unlock" style="width:100%;margin-bottom:8px" data-act="jbUnlock">▶ 瀏覽器暫停咗自動播放 · 按此開啟音樂</button>` : ''}
+        <div class="jb-now">
+          <div class="jb-now-info">
+            <div class="jb-now-t">${cur ? (this.playing ? '♫ ' : '⏸ ') + esc(this.titleOf(cur)) : '暫時未有歌播緊'}</div>
+            <div class="jb-now-by">${cur ? '點歌人：' + esc(cur.by) : '貼 YouTube 連結點首 BGM 啦'}</div>
+          </div>
+          ${canSkip ? `<button class="btn sm" data-act="jbSkip" data-uid="${esc(cur.uid)}">切歌</button>` : ''}
+        </div>`;
+      const mb = $('#jb-mute-btn'), vr = $('#jb-vol'), vt = $('#jb-vol-txt');
+      if (mb) mb.textContent = settings.bgmMute ? '🔇 已靜音' : '🔊 音量';
+      if (vr && document.activeElement !== vr) vr.value = settings.bgmVol;
+      if (vt) vt.textContent = settings.bgmVol + '%';
+      qBox.innerHTML = `<div style="font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px">排隊歌單（${jb.queue.length} 首）</div>
+        <div class="jb-q">${jb.queue.length ? jb.queue.map((s, i) => `<div class="jb-item">
+          <span class="idxn">${i + 1}</span>
+          <span class="jt" title="${esc(this.titleOf(s))}">${esc(this.titleOf(s))}</span>
+          <span class="jb-by">${esc(s.by)}</span>
+          ${isHost || (v && s.seat === v.you) ? `<button class="btn sm ghost" style="padding:0 6px;height:24px" data-act="jbDel" data-uid="${esc(s.uid)}">✕</button>` : ''}
+        </div>`).join('') : '<div style="font-size:13px;color:var(--dim);text-align:center;padding:8px 0">暫時冇排隊歌曲</div>'}</div>`;
+    }
+  };
+
   /* ---------- 莊家（權威伺服器，喺開房者瀏覽器運行） ---------- */
-  function newPlayer(name, color, token, chips, isBot, host) {
-    return { name, color, token, isBot: !!isBot, host: !!host, chips, rebuys: 0, connected: true, stats: { wins: 0, rounds: 0, net: 0, best: 0 } };
+  function newPlayer(name, color, avatar, token, chips, isBot, host) {
+    return { name, color, avatar: AVATAR_MAP[avatar] ? avatar : 'shiba', token, isBot: !!isBot, host: !!host, chips, rebuys: 0, connected: true, stats: { wins: 0, rounds: 0, net: 0, best: 0 } };
   }
   function sanitizeRules(r, base) {
     const pick = (v, list, d) => list.includes(+v) ? +v : d;
@@ -1040,12 +1477,14 @@ input,select{font-family:inherit;color:inherit}
         let mine = this.S.seats.findIndex(p => p && p.host);
         if (mine < 0) mine = 0;
         this.S.seats[mine].token = tabToken; this.S.seats[mine].connected = true;
-        this.S.seats[mine].name = profile.name; this.S.seats[mine].color = profile.color;
+        this.S.seats[mine].name = profile.name; this.S.seats[mine].color = profile.color; this.S.seats[mine].avatar = profile.avatar;
+        if (!this.S.jukebox) this.S.jukebox = { current: null, queue: [] };
+        this.S.seats.forEach(p => { if (p && !p.avatar) p.avatar = 'shiba'; });
         this.mySeat = mine;
       } else {
         const base = sanitizeRules(store.get('d2.rules', {}), E.DEFAULT_RULES);
         this.S = E.createState(base);
-        this.S.seats[0] = newPlayer(profile.name, profile.color, tabToken, base.startChips, false, true);
+        this.S.seats[0] = newPlayer(profile.name, profile.color, profile.avatar, tabToken, base.startChips, false, true);
         this.mySeat = 0;
         if (this.solo) for (let i = 1; i < 4; i++) this.S.seats[i] = this.makeBot();
       }
@@ -1055,7 +1494,10 @@ input,select{font-family:inherit;color:inherit}
       const name = BOT_NAMES.filter(n => !used.includes(n))[Math.floor(Math.random() * 3)] || '電腦';
       const usedC = this.S.seats.filter(Boolean).map(p => p.color);
       const color = BOT_COLORS.find(c => !usedC.includes(c)) || 'jade';
-      return newPlayer(name, color, 'bot-' + rid(6), this.S.rules.startChips, true, false);
+      const usedA = this.S.seats.filter(Boolean).map(p => p.avatar);
+      const availA = AVATARS.map(a => a.id).filter(id => !usedA.includes(id));
+      const avatar = availA[Math.floor(Math.random() * availA.length)] || 'cat';
+      return newPlayer(name, color, avatar, 'bot-' + rid(6), this.S.rules.startChips, true, false);
     }
     open(cb) {
       if (this.solo) { cb(null); return; }
@@ -1103,7 +1545,7 @@ input,select{font-family:inherit;color:inherit}
       this.handle(info.seat, m);
     }
     join(conn, m) {
-      const S = this.S, name = String(m.name || '玩家').slice(0, 12), color = COLORS[m.color] ? m.color : 'gold', token = String(m.token || '');
+      const S = this.S, name = String(m.name || '玩家').slice(0, 12), color = COLORS[m.color] ? m.color : 'gold', avatar = AVATAR_MAP[m.avatar] ? m.avatar : 'shiba', token = String(m.token || '');
       let seat = S.seats.findIndex(p => p && !p.isBot && p.token === token);
       if (seat < 0 && S.phase !== 'lobby') seat = S.seats.findIndex(p => p && !p.isBot && !p.connected && p.name === name);
       let fresh = false;
@@ -1112,14 +1554,14 @@ input,select{font-family:inherit;color:inherit}
         if (seat < 0) seat = S.seats.findIndex(p => p && p.isBot);
         if (seat < 0) { try { conn.send({ t: 'error', fatal: true, msg: S.phase === 'lobby' ? '房間已滿。' : '牌局進行中，暫時冇空位。' }); } catch (e) { } setTimeout(() => conn.close(), 400); return; }
         const old = S.seats[seat];
-        const p = newPlayer(name, color, token, old ? old.chips : S.rules.startChips, false, false);
+        const p = newPlayer(name, color, avatar, token, old ? old.chips : S.rules.startChips, false, false);
         if (old) { p.stats = old.stats; p.rebuys = old.rebuys; }
         S.seats[seat] = p; fresh = true;
         if (old && old.isBot) this.event({ k: 'toast', text: name + ' 接手咗 ' + old.name + ' 嘅座位' });
       }
       this.conns.forEach((i, c) => { if (i.seat === seat && c !== conn) { this.conns.delete(c); try { c.close(); } catch (e) { } } });
       S.seats[seat].connected = true; S.seats[seat].token = token;
-      if (fresh || S.phase === 'lobby') { S.seats[seat].name = name; S.seats[seat].color = color; }
+      if (fresh || S.phase === 'lobby') { S.seats[seat].name = name; S.seats[seat].color = color; S.seats[seat].avatar = avatar; }
       this.conns.set(conn, { seat, seen: Date.now() });
       this.event({ k: 'toast', text: S.seats[seat].name + (fresh ? ' 入座' : ' 回來了') });
       this.after();
@@ -1153,6 +1595,69 @@ input,select{font-family:inherit;color:inherit}
         case 'chat':
           if (PHRASES.includes(m.text)) this.event({ k: 'chat', seat, text: m.text });
           return;
+        case 'emoji':
+          if (EMOJIS.includes(m.emoji)) this.event({ k: 'emoji', seat, emoji: m.emoji });
+          return;
+        case 'setAvatar':
+          if (S.seats[seat] && AVATAR_MAP[m.avatar]) { S.seats[seat].avatar = m.avatar; this.broadcast(); this.save(); }
+          return;
+        case 'throwChip': {
+          if (S.phase !== 'playing' && S.phase !== 'settle') return;
+          const target = +m.target, amt = +m.amount;
+          if (![1, 5, 10].includes(amt)) return;
+          if (target === seat || target < 0 || target > 3 || !S.seats[target] || !(S.active || []).includes(target)) return;
+          const sender = S.seats[seat];
+          if (!sender) return;
+          if (sender.chips <= 0) return this.err(seat, '負數或冇籌碼，唔准繼續掟！');
+          if (sender.chips < amt) return this.err(seat, '籌碼唔夠，唔可以掟到變負數！');
+          sender.chips -= amt; sender.stats.net -= amt;
+          S.seats[target].chips += amt; S.seats[target].stats.net += amt;
+          this.event({ k: 'bonk', from: seat, to: target, amount: amt });
+          this.broadcast(); this.save();
+          if (S.seats[target].isBot && Math.random() < 0.45) {
+            setTimeout(() => {
+              if (this.closed || !this.S.seats[target]) return;
+              if (Math.random() < 0.55) {
+                const em = ['🤑', '😡', '🤯', '🙏', '🤬'][Math.floor(Math.random() * 5)];
+                this.event({ k: 'emoji', seat: target, emoji: em });
+              } else {
+                const ph = ['多謝老細，派錢呀！', '收皮啦柒頭！', '屌你老母！快啲出牌啦！'][Math.floor(Math.random() * 3)];
+                this.event({ k: 'chat', seat: target, text: ph });
+              }
+            }, 950);
+          }
+          return;
+        }
+        case 'songAdd': {
+          const id = parseYT(m.id); if (!id) return this.err(seat, '無效嘅 YouTube 連結');
+          if (!S.jukebox) S.jukebox = { current: null, queue: [] };
+          if (S.jukebox.queue.length >= 20) return this.err(seat, '歌單已滿（最多排 20 首）');
+          const title = String(m.title || ('YouTube 影片 (' + id + ')')).slice(0, 60);
+          const item = { uid: rid(8), id, title, by: S.seats[seat] ? S.seats[seat].name : '玩家', seat };
+          if (!S.jukebox.current) { S.jukebox.current = Object.assign({}, item, { startedAt: Date.now() }); }
+          else S.jukebox.queue.push(item);
+          this.event({ k: 'toast', text: item.by + ' 點咗歌：' + title });
+          this.broadcast(); this.save();
+          return;
+        }
+        case 'songSkip': case 'songEnd': case 'songErr': {
+          if (!S.jukebox || !S.jukebox.current) return;
+          if (m.uid && S.jukebox.current.uid !== m.uid) return;
+          if (m.t === 'songSkip' && !isHost && S.jukebox.current.seat !== seat) return;
+          const next = S.jukebox.queue.shift() || null;
+          S.jukebox.current = next ? Object.assign({}, next, { startedAt: Date.now() }) : null;
+          this.broadcast(); this.save();
+          return;
+        }
+        case 'songDel': {
+          if (!S.jukebox) return;
+          const idx = S.jukebox.queue.findIndex(x => x.uid === m.uid);
+          if (idx < 0) return;
+          if (!isHost && S.jukebox.queue[idx].seat !== seat) return;
+          S.jukebox.queue.splice(idx, 1);
+          this.broadcast(); this.save();
+          return;
+        }
         case 'start': case 'next':
           if (!isHost) return;
           if ((m.t === 'start' && S.phase !== 'lobby') || (m.t === 'next' && S.phase !== 'settle')) return;
@@ -1256,7 +1761,7 @@ input,select{font-family:inherit;color:inherit}
       if (this.conn) { const old = this.conn; this.conn = null; try { old.close(); } catch (e) { } }
       const conn = this.peer.connect(PREFIX + this.code, { reliable: true, serialization: 'json' });
       this.conn = conn;
-      conn.on('open', () => { this.lastMsg = Date.now(); conn.send({ t: 'join', name: profile.name, color: profile.color, token: tabToken }); });
+      conn.on('open', () => { this.lastMsg = Date.now(); conn.send({ t: 'join', name: profile.name, color: profile.color, avatar: profile.avatar, token: tabToken }); });
       conn.on('data', m => { this.lastMsg = Date.now(); this.onMsg(m); });
       conn.on('close', () => { if (this.conn === conn) this.lost(); });
       conn.on('error', () => { if (this.conn === conn) this.lost(); });
@@ -1317,7 +1822,15 @@ input,select{font-family:inherit;color:inherit}
     return `<div class="card${isRed(c) ? ' red' : ''} ${cls || ''}" data-c="${c}"><div class="idx tl"><b>${r}</b><i>${s}</i></div>${mid}<div class="idx br"><b>${r}</b><i>${s}</i></div></div>`;
   }
   const miniHTML = c => `<span class="mini${isRed(c) ? ' red' : ''}">${E.SUIT_SYM[E.st(c)]}${E.RANK_TXT[E.rk(c)]}</span>`;
-  const avaHTML = (p, cls) => `<div class="ava ${cls || ''}" style="--c:${COLORS[p.color] || COLORS.gold}"><span>${esc((p.name || '?').trim().charAt(0).toUpperCase())}</span></div>`;
+  function avaHTML(p, cls, seat, moodInfo) {
+    const m = moodInfo || {};
+    const mCls = m.mood ? ' m-' + m.mood : '';
+    const extra = m.stars ? '<span class="ava-stars">💫</span>' : '';
+    const flash = m.flash ? '<span class="ava-flash"></span>' : '';
+    const badge = m.badge ? `<span class="ava-badge">${m.badge}</span>` : '';
+    const sAttr = seat != null ? ` data-ava-seat="${seat}"` : '';
+    return `<div class="ava ${cls || ''}${mCls}"${sAttr} style="--c:${COLORS[p.color] || COLORS.gold}">${avSvg(p.avatar)}${extra}${flash}${badge}</div>`;
+  }
   const comboName = a => a.type === 5 ? a.name : E.TYPE_NAME[a.type];
 
   /* ---------- 主程式 ---------- */
@@ -1331,7 +1844,7 @@ input,select{font-family:inherit;color:inherit}
   const App = {
     role: null, host: null, client: null, v: null, sel: new Set(), order: [], screen: 'home',
     tab: 'log', dealing: false, justDealt: false, billHidden: false, hintIdx: -1, comboIdx: {},
-    cache: { key: '' }, bubbles: {}, localDeadline: 0, autoPassKey: '', chatOpen: false,
+    cache: { key: '' }, bubbles: {}, moods: {}, localDeadline: 0, autoPassKey: '', chatOpen: false, emojiOpen: false, throwTarget: -1,
 
     send(m) {
       if (this.role === 'host') this.host.handle(this.host.mySeat, m);
@@ -1352,10 +1865,122 @@ input,select{font-family:inherit;color:inherit}
       if (e.k === 'toast') this.toast(e.text);
       else if (e.k === 'chat') {
         this.bubbles[e.seat] = { text: e.text, until: Date.now() + 3800 };
+        const spicy = /屌|撚|柒|仆街|食屎|收皮/.test(e.text);
+        this.setMood(e.seat, 'talk', 2200, spicy ? '💢' : '🗯️');
         Snd.select(); Snd.speak(e.text, e.seat);
         this.renderPlates();
         setTimeout(() => this.renderPlates(), 3900);
+      } else if (e.k === 'emoji') {
+        Snd.emojiPop();
+        this.setMood(e.seat, 'emoji', 1300);
+        this.runEmoji(e.seat, e.emoji);
+      } else if (e.k === 'bonk') {
+        this.runBonk(e.from, e.to, e.amount);
       }
+    },
+    setMood(seat, mood, ms, badge, opts) {
+      opts = opts || {};
+      const until = Date.now() + (ms || 1500);
+      this.moods[seat] = { mood, until, badge: badge || '', stars: !!opts.stars, flash: !!opts.flash };
+      if (this.screen === 'game') this.renderPlates();
+      setTimeout(() => {
+        if (this.moods[seat] && this.moods[seat].until <= Date.now() + 20) {
+          delete this.moods[seat];
+          if (this.screen === 'game') this.renderPlates();
+        }
+      }, (ms || 1500) + 40);
+    },
+    moodFor(s) {
+      const m = this.moods[s];
+      if (m && m.until > Date.now()) return m;
+      const v = this.v; if (!v) return {};
+      if (v.phase === 'settle' && v.lastResult) {
+        if (v.lastResult.winner === s) return { mood: 'win', badge: '👑' };
+        const row = v.lastResult.rows.find(r => r.seat === s);
+        if (row && row.left >= 10) return { mood: 'fried', badge: '🌀' };
+      }
+      if (v.phase === 'playing' && !this.dealing) {
+        if (v.counts[s] === 1) return { mood: 'danger', badge: '🔥' };
+        if (v.turn === s) return { mood: 'turn', badge: '💭' };
+        if (v.passed[s]) return { mood: 'pass', badge: '💧' };
+        const someoneOne = v.active.some(x => x !== s && v.counts[x] === 1);
+        if (someoneOne) return { mood: 'nervous', badge: '💦' };
+      }
+      if (JB.playing) return { mood: 'music', badge: '♪' };
+      return {};
+    },
+    avaPos(seat) {
+      const v = this.v; if (!v) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      const el = seat === v.you ? $('#meplate .ava') : $(`.plate[data-seat="${seat}"] .ava`);
+      if (!el) return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, top: r.top };
+    },
+    runEmoji(seat, emoji) {
+      const p = this.avaPos(seat);
+      const el = document.createElement('div');
+      el.className = 'fx-emoji';
+      el.textContent = emoji;
+      el.style.left = p.x + 'px';
+      el.style.top = (p.top - 6) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    },
+    runBonk(from, to, amt) {
+      const p1 = this.avaPos(from), p2 = this.avaPos(to);
+      this.setMood(from, 'throw', 520);
+      Snd.select();
+      const cls = amt === 1 ? 'c-white' : amt === 5 ? 'c-red' : 'c-gold';
+      const chip = document.createElement('i');
+      chip.className = 'chipfly ' + cls;
+      chip.style.zIndex = 47;
+      chip.style.transition = 'none';
+      chip.style.left = (p1.x - 17) + 'px';
+      chip.style.top = (p1.y - 17) + 'px';
+      document.body.appendChild(chip);
+
+      const dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const midX = dx * 0.5, midY = Math.min(dy * 0.5, 0) - 95;
+      if (chip.animate) {
+        chip.animate([
+          { transform: 'translate(0,0) scale(.85) rotate(0deg)' },
+          { transform: `translate(${midX}px,${midY}px) scale(1.22) rotate(360deg)` },
+          { transform: `translate(${dx}px,${dy}px) scale(.95) rotate(720deg)` }
+        ], { duration: 380, easing: 'cubic-bezier(.25,.55,.35,1)', fill: 'forwards' });
+      } else {
+        chip.style.transform = `translate(${dx}px,${dy}px)`;
+      }
+
+      const spawnDelta = (pos, text, kind) => {
+        const d = document.createElement('div');
+        d.className = 'delta-float ' + kind;
+        d.textContent = text;
+        d.style.left = pos.x + 'px';
+        d.style.top = (pos.top - 10) + 'px';
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 1250);
+      };
+      spawnDelta(p1, '−' + amt, 'minus');
+
+      setTimeout(() => {
+        chip.remove();
+        Snd.bonk();
+        if (this.v && to === this.v.you) Snd.vibrate([45, 25, 45]);
+        this.setMood(to, 'bonk', 1100, '💥', { stars: true, flash: true });
+        setTimeout(() => {
+          if (this.screen === 'game') this.setMood(to, 'rich', 1350, '🤑');
+        }, 1150);
+
+        const bt = document.createElement('div');
+        bt.className = 'bonk-txt';
+        bt.textContent = ['扑！', '中頭！', '啪！'][Math.floor(Math.random() * 3)];
+        bt.style.left = p2.x + 'px';
+        bt.style.top = (p2.top + 4) + 'px';
+        document.body.appendChild(bt);
+        setTimeout(() => bt.remove(), 900);
+
+        spawnDelta(p2, '+' + amt, 'plus');
+      }, 370);
     },
     fatal(msg) {
       this.cleanup();
@@ -1368,7 +1993,7 @@ input,select{font-family:inherit;color:inherit}
       if (this.host) this.host.close();
       if (this.client) this.client.close();
       this.host = this.client = null; this.role = null; this.v = null;
-      this.sel.clear(); this.order = []; this.showReconnect(false);
+      this.sel.clear(); this.order = []; this.throwTarget = -1; this.chatOpen = false; this.emojiOpen = false; this.moods = {}; JB.stop(); this.showReconnect(false);
     },
     goHome() { try { sessionStorage.removeItem('d2.resume'); } catch (e) { } this.cleanup(); this.modal(''); this.renderHome(); this.show('home'); history.replaceState(null, '', location.pathname + (USE_BC ? '?transport=bc' : '')); },
 
@@ -1381,6 +2006,8 @@ input,select{font-family:inherit;color:inherit}
         <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
         ${logo()}<div class="brand">D · CLUB</div><div class="title">鋤大D</div><div class="sub">私 人 牌 會</div>
         <div class="field"><label>閣下稱呼</label><input id="nm" class="inp" maxlength="12" placeholder="輸入你嘅名" value="${esc(profile.name)}"></div>
+        <div class="field"><label>選擇動物／昆蟲角色 · <b id="av-cur-name" style="color:var(--gold2);font-weight:600">${esc(avObj(profile.avatar).name)}</b>（20 款）</label>
+          <div class="ava-grid">${AVATARS.map(a => `<button type="button" class="ava-opt${profile.avatar === a.id ? ' on' : ''}" data-avatar="${a.id}" title="${a.name}"><svg viewBox="0 0 64 64">${a.svg}</svg><em>${a.name}</em></button>`).join('')}</div></div>
         <div class="field"><label>代表色</label><div class="swatches">${Object.keys(COLORS).map(k => `<button class="sw${profile.color === k ? ' on' : ''}" data-color="${k}" style="--c:${COLORS[k]}" title="${k}"></button>`).join('')}</div></div>
         <div class="home-actions">
           ${code ? '' : `<button class="btn gold lg" data-act="create">開設私人牌局</button>`}
@@ -1434,6 +2061,7 @@ input,select{font-family:inherit;color:inherit}
       const pv = this.v; this.v = v;
       if (!pv && !v.solo) { try { sessionStorage.setItem('d2.resume', JSON.stringify({ code: v.code, role: this.role })); } catch (e) { } }
       this.localDeadline = v.remainingMs ? performance.now() + v.remainingMs : 0;
+      if (v.jukebox) JB.sync(v.jukebox);
       if (v.phase === 'lobby') {
         if (this.screen !== 'room') { this.modal(''); this.show('room'); }
         this.renderRoom(); return;
@@ -1450,8 +2078,16 @@ input,select{font-family:inherit;color:inherit}
       // 新出牌
       const tk = t => t ? t.seat + ':' + t.cards.join(',') : '';
       this.newPlay = pv && !newRound && v.table && tk(v.table) !== tk(pv.table);
-      if (this.newPlay) this.playFX(v.table);
-      else if (pv && !newRound && v.log.length > pv.log.length && v.log[v.log.length - 1].pass) Snd.pass();
+      if (this.newPlay) {
+        this.playFX(v.table);
+        const tier = this.playTier(v.table).tier;
+        if (tier >= 2) this.setMood(v.table.seat, 'hype', 1750, tier === 3 ? '🔥' : '😎');
+        else if (tier === 1) this.setMood(v.table.seat, 'hype', 1200, '⚡');
+        else this.setMood(v.table.seat, 'play', 650);
+      } else if (pv && !newRound && v.log.length > pv.log.length && v.log[v.log.length - 1].pass) {
+        Snd.pass();
+        this.setMood(v.log[v.log.length - 1].seat, 'pass', 900, '💧');
+      }
       if (pv && v.turn === v.you && pv.turn !== v.you && v.phase === 'playing') { Snd.turn(); this.hintIdx = -1; }
       if (pv && pv.phase === 'playing' && v.phase === 'settle') {
         this.settling = true;
@@ -1470,7 +2106,7 @@ input,select{font-family:inherit;color:inherit}
         if (!p) return `<div class="seatc empty"><span class="dir">${dirs[i]}</span><div style="font-size:16px;letter-spacing:.2em">空位</div>
           ${isHost ? `<button class="btn sm" data-act="addBot" data-seat="${i}">加入電腦玩家</button>` : '<div style="font-size:14px">等待入座…</div>'}</div>`;
         const tags = [p.host ? '<i class="tag">房主</i>' : '', i === v.you ? '<i class="tag">你</i>' : '', p.isBot ? '<i class="tag mute">電腦</i>' : '', !p.isBot && !p.connected ? '<i class="tag wine">斷線</i>' : ''].join(' ');
-        return `<div class="seatc"><span class="dir">${dirs[i]}</span>${avaHTML(p, 'lg')}<div class="nm">${esc(p.name)}</div><div>${tags}</div>
+        return `<div class="seatc"><span class="dir">${dirs[i]}</span>${avaHTML(p, 'lg', i)}<div class="nm">${esc(p.name)}</div><div style="font-size:12px;color:var(--mute)">${esc(avObj(p.avatar).name)}</div><div>${tags}</div>
           <div class="pchips" style="justify-content:center"><i class="coin"></i>${fmt(p.chips)}</div>
           ${isHost && i !== v.you ? `<button class="btn sm ghost" data-act="remove" data-seat="${i}">${p.isBot ? '移除' : '請離座'}</button>` : ''}</div>`;
       };
@@ -1481,7 +2117,11 @@ input,select{font-family:inherit;color:inherit}
         <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
         <div class="room-head"><div><div class="en gold-t" style="font-size:14px;margin-bottom:10px">Private Table · 私人牌局</div>
           <div class="room-code">${esc(v.code)}</div><div class="room-hint">將邀請連結傳畀朋友，佢哋打開輸入名就可以入座。</div></div>
-          <div style="display:flex;gap:10px"><button class="btn" data-act="copy">複製邀請連結</button><button class="btn ghost" data-act="leave">離開</button></div></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn jb-btn" data-act="toggleJB">${v.jukebox && v.jukebox.current ? `<span class="eq-bars"><i></i><i></i><i></i></span><span class="jb-title-snip">${esc(JB.titleOf(v.jukebox.current))}</span>` : '🎵 點歌'}</button>
+            <button class="btn" data-act="pickAvatar">換角色（${esc(avObj(profile.avatar).name)}）</button>
+            <button class="btn" data-act="copy">複製邀請連結</button>
+            <button class="btn ghost" data-act="leave">離開</button></div></div>
         <div class="seats4">${v.seats.map(seatCard).join('')}</div>
         <div class="rules">
           <div class="rule"><label>起始籌碼</label>${opt('startChips', [5000, 10000, 20000, 50000, 100000], fmt)}</div>
@@ -1518,6 +2158,8 @@ input,select{font-family:inherit;color:inherit}
         ${v.solo ? '<span class="chip-code">單機練習</span>' : `<span class="chip-code">房號 <b>${esc(v.code)}</b><button class="btn sm ghost" data-act="copy">複製邀請</button></span>`}
         <span class="grow"></span><span class="rnd">第 <b>${v.roundNo}</b> 局 · 每張 ${fmt(v.rules.unit)}${v.rules.turnTime ? ' · 限時 ' + v.rules.turnTime + ' 秒' : ''}</span><span class="sep"></span>
         ${this.role === 'host' && v.phase === 'playing' ? '<button class="btn sm ghost" data-act="askReshuffle">重新洗牌</button>' : ''}
+        ${JB.blocked && v.jukebox && v.jukebox.current ? '<button class="btn sm gold" data-act="jbUnlock">▶ 開啟音樂</button>' : ''}
+        <button class="btn sm ghost jb-btn" data-act="toggleJB">${v.jukebox && v.jukebox.current ? `<span class="eq-bars"><i></i><i></i><i></i></span><span class="jb-title-snip">${esc(JB.titleOf(v.jukebox.current))}</span>` : '🎵 點歌'}</button>
         <button class="btn sm ghost" data-act="stats">籌碼紀錄</button>
         <button class="btn sm ghost" data-act="sound">${settings.sound ? '音效 開' : '音效 關'}</button>
         <button class="btn sm ghost" data-act="leave">離開</button>`;
@@ -1542,17 +2184,25 @@ input,select{font-family:inherit;color:inherit}
       if (!p.isBot && !p.connected) tags.push('<span class="ptag auto">託管</span>');
       const shown = this.dealing ? 0 : n;
       const b = this.bubbles[s] && this.bubbles[s].until > Date.now() ? `<div class="bubble">${esc(this.bubbles[s].text)}</div>` : '';
-      return `<div class="plate${turn ? ' turn' : ''}${!p.isBot && !p.connected ? ' off' : ''}" data-rel="${rel}" data-seat="${s}">
-        ${b}<div class="ptags">${tags.join('')}</div>${avaHTML(p)}
+      const canThrow = v.you >= 0 && (v.phase === 'playing' || v.phase === 'settle');
+      const myChips = v.you >= 0 && v.seats[v.you] ? v.seats[v.you].chips : 0;
+      const throwPop = canThrow && this.throwTarget === s ? `<div class="throw-pop" data-stop="1">
+        <div class="throw-hd"><span>🎯 掟籌碼向 ${esc(p.name)}</span><button class="btn sm ghost" style="padding:0 5px;height:22px" data-act="closeThrow">✕</button></div>
+        <div class="throw-btns">${[1, 5, 10].map(amt => `<button class="tchip-btn" data-act="throwAmt" data-target="${s}" data-amt="${amt}" ${myChips <= 0 || myChips < amt ? 'disabled' : ''}><span class="tchip-dot v${amt}">${amt}</span><span>掟 ${amt}</span></button>`).join('')}</div>
+        ${myChips <= 0 ? '<div class="throw-warn">負數／冇籌碼，唔准繼續掟！</div>' : myChips < 10 ? `<div class="throw-warn">你剩餘 ${fmt(myChips)} 籌碼（唔准掟到變負數）</div>` : ''}
+      </div>` : '';
+      return `<div class="plate${turn ? ' turn' : ''}${!p.isBot && !p.connected ? ' off' : ''}${canThrow ? ' targetable' : ''}" data-rel="${rel}" data-seat="${s}"${canThrow ? ` data-act="openThrow"` : ''}>
+        ${b}${throwPop}<div class="ptags">${tags.join('')}</div>${avaHTML(p, '', s, this.moodFor(s))}
         <div class="pinfo"><div class="pname">${esc(p.name)} ${p.isBot ? '<i class="tag mute">電腦</i>' : ''}</div><div class="pchips${this.chipsOf(s) < 0 ? ' neg' : ''}"><i class="coin"></i>${fmt(this.chipsOf(s))}</div></div>
-        <div class="pcards"><div class="fan">${'<div class="cback"></div>'.repeat(shown)}</div><div class="cnt">${this.dealing ? '' : shown + '<small>張</small>'}</div></div></div>`;
+        <div class="pcards"><div class="fan">${'<div class="cback"></div>'.repeat(shown)}</div><div class="cnt">${this.dealing ? '' : shown + '<small>張</small>'}</div></div>
+        ${canThrow ? '<span class="throw-hint">🎯 撳掟籌碼</span>' : ''}</div>`;
     },
     renderMe() {
       const el = $('#meplate'); if (!el) return;
       const v = this.v, p = v.seats[v.you]; if (!p) return;
       const b = this.bubbles[v.you] && this.bubbles[v.you].until > Date.now() ? `<div class="bubble">${esc(this.bubbles[v.you].text)}</div>` : '';
       el.className = 'me' + (this.myTurn() ? ' turn' : '');
-      el.innerHTML = `${b}${avaHTML(p)}<div class="pinfo"><div class="pname">${esc(p.name)}</div><div class="pchips${this.chipsOf(v.you) < 0 ? ' neg' : ''}"><i class="coin"></i>${fmt(this.chipsOf(v.you))}</div></div>`;
+      el.innerHTML = `${b}${avaHTML(p, '', v.you, this.moodFor(v.you))}<div class="pinfo"><div class="pname">${esc(p.name)} <i class="tag mute">${esc(avObj(p.avatar).name)}</i></div><div class="pchips${this.chipsOf(v.you) < 0 ? ' neg' : ''}"><i class="coin"></i>${fmt(this.chipsOf(v.you))}</div></div>`;
     },
     renderCenter() {
       const v = this.v, el = $('#center');
@@ -1664,6 +2314,10 @@ input,select{font-family:inherit;color:inherit}
         <div class="tools"><div class="status${mine ? ' ok' : ''}">${status}${timer}</div>
           ${mine && this.sel.size ? `<div class="help">已揀 ${this.sel.size} 張</div>` : ''}</div>
         <div class="btns">
+          <div class="emoji-wrap">
+            <button class="btn icon-lg" data-act="toggleEmoji" title="發送 Emoji">😀</button>
+            ${this.emojiOpen ? `<div class="emoji-pop">${EMOJIS.map(em => `<button class="ebtn" data-emoji="${em}">${em}</button>`).join('')}</div>` : ''}
+          </div>
           <div class="chat-wrap">
             <button class="btn lg" data-act="toggleChat" title="廣東話語音句子">講嘢</button>
             ${this.chatOpen ? `<div class="chat-pop"><div class="chat-head"><span>廣東話語音 · 撳一句講出嚟</span><button class="btn sm ghost" data-act="toggleChat">✕</button></div>${PHRASES.map(ph => `<button class="pbtn" data-phrase="${esc(ph)}">${esc(ph)}</button>`).join('')}</div>` : ''}
@@ -1671,6 +2325,11 @@ input,select{font-family:inherit;color:inherit}
           <button class="btn lg" data-act="pass" ${mine && v.table ? '' : 'disabled'}>Pass</button>
           <button class="btn gold lg" data-act="play" ${mine && this.sel.size ? '' : 'disabled'}>出牌</button></div>`;
       this.renderMe();
+    },
+    openAvatarPicker() {
+      this.modal(`<div class="sheet"><h3>選擇動物／昆蟲角色</h3><button class="x" data-act="close">×</button><div class="hair" style="margin:12px 0 16px"></div>
+        <div class="ava-grid" style="max-height:56vh">${AVATARS.map(a => `<button type="button" class="ava-opt${profile.avatar === a.id ? ' on' : ''}" data-avatar="${a.id}" data-inmodal="1"><svg viewBox="0 0 64 64">${a.svg}</svg><em>${a.name}</em></button>`).join('')}</div>
+        <div class="row-btns"><button class="btn gold" data-act="close">完成</button></div></div>`);
     },
     openStats() {
       const v = this.v;
@@ -1906,9 +2565,20 @@ input,select{font-family:inherit;color:inherit}
   /* ---------- 事件 ---------- */
   document.addEventListener('click', e => {
     if (App.chatOpen && !e.target.closest('.chat-wrap')) { App.chatOpen = false; App.renderActions(); }
-    const t = e.target.closest('[data-act],[data-color],[data-sort],[data-combo],[data-tab],[data-tog],[data-set],[data-phrase]');
+    if (App.emojiOpen && !e.target.closest('.emoji-wrap')) { App.emojiOpen = false; App.renderActions(); }
+    if (App.throwTarget >= 0 && !e.target.closest('.plate.targetable')) { App.throwTarget = -1; App.renderPlates(); }
+    const t = e.target.closest('[data-act],[data-color],[data-avatar],[data-sort],[data-combo],[data-tab],[data-tog],[data-set],[data-phrase],[data-emoji]');
     if (!t) return;
     if (t.dataset.phrase) { App.chatOpen = false; App.renderActions(); App.send({ t: 'chat', text: t.dataset.phrase }); return; }
+    if (t.dataset.emoji) { App.emojiOpen = false; App.renderActions(); App.send({ t: 'emoji', emoji: t.dataset.emoji }); return; }
+    if (t.dataset.avatar) {
+      profile.avatar = t.dataset.avatar; saveProfile(); Snd.select();
+      $$('.ava-opt').forEach(x => x.classList.toggle('on', x.dataset.avatar === profile.avatar));
+      const nm = $('#av-cur-name'); if (nm) nm.textContent = avObj(profile.avatar).name;
+      if (App.screen === 'room') App.send({ t: 'setAvatar', avatar: profile.avatar });
+      if (t.dataset.inmodal) App.modal('');
+      return;
+    }
     if (t.dataset.color) { profile.color = t.dataset.color; saveProfile(); $$('.sw').forEach(s => s.classList.toggle('on', s === t)); return; }
     if (t.dataset.tog) { const r = Object.assign({}, App.v.rules); r[t.dataset.tog] = !r[t.dataset.tog]; App.send({ t: 'rules', rules: r }); return; }
     if (t.dataset.set) { const k = t.dataset.set; settings[k] = !settings[k]; saveSettings(); t.querySelector('.sw2').classList.toggle('on', settings[k]); if (App.v && App.screen === 'game') App.renderTop(); return; }
@@ -1938,7 +2608,26 @@ input,select{font-family:inherit;color:inherit}
       case 'showbill': App.billHidden = false; App.renderBill(); break;
       case 'play': App.doPlay(); break;
       case 'pass': App.doPass(); break;
-      case 'toggleChat': App.chatOpen = !App.chatOpen; App.renderActions(); break;
+      case 'toggleChat': App.emojiOpen = false; App.chatOpen = !App.chatOpen; App.renderActions(); break;
+      case 'toggleEmoji': App.chatOpen = false; App.emojiOpen = !App.emojiOpen; App.renderActions(); break;
+      case 'pickAvatar': App.openAvatarPicker(); break;
+      case 'openThrow':
+        if (e.target.closest('[data-stop]')) break;
+        App.throwTarget = App.throwTarget === seat ? -1 : seat;
+        App.renderPlates(); break;
+      case 'closeThrow': App.throwTarget = -1; App.renderPlates(); break;
+      case 'throwAmt': {
+        const tgt = +t.dataset.target, amt = +t.dataset.amt;
+        App.throwTarget = -1; App.renderPlates();
+        App.send({ t: 'throwChip', target: tgt, amount: amt });
+        break;
+      }
+      case 'toggleJB': JB.toggle(); break;
+      case 'jbAdd': JB.addFromForm(); break;
+      case 'jbSkip': App.send({ t: 'songSkip', uid: t.dataset.uid }); break;
+      case 'jbDel': App.send({ t: 'songDel', uid: t.dataset.uid }); break;
+      case 'jbUnlock': JB.unlock(); break;
+      case 'jbMute': settings.bgmMute = !settings.bgmMute; saveSettings(); JB.applyVol(); JB.renderUI(); break;
       case 'sound': settings.sound = !settings.sound; saveSettings(); App.renderTop(); break;
       case 'stats': App.openStats(); break;
       case 'askReshuffle':
@@ -1954,11 +2643,20 @@ input,select{font-family:inherit;color:inherit}
   });
   document.addEventListener('keydown', e => {
     if (e.target.matches('input,select,textarea')) {
+      if (e.key === 'Enter' && (e.target.id === 'jb-url' || e.target.id === 'jb-ctitle')) { e.preventDefault(); JB.addFromForm(); return; }
       if (e.key === 'Enter' && App.screen === 'home') { const code = $('#code'); (code && code.value.trim().length === 4 ? $('[data-act="join"]') : $('[data-act="create"]') || $('[data-act="join"]')).click(); }
       return;
     }
   });
-  document.addEventListener('input', e => { if (e.target.id === 'code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    else if (e.target.id === 'jb-vol') {
+      settings.bgmVol = +e.target.value; if (settings.bgmVol > 0 && settings.bgmMute) settings.bgmMute = false;
+      saveSettings(); JB.applyVol();
+      const vt = $('#jb-vol-txt'); if (vt) vt.textContent = settings.bgmVol + '%';
+      const mb = $('#jb-mute-btn'); if (mb) mb.textContent = settings.bgmMute ? '🔇 已靜音' : '🔊 音量';
+    }
+  });
   window.addEventListener('resize', () => App.screen === 'game' && App.fitHand());
   window.addEventListener('pagehide', () => { const c = App.client; if (c && c.conn && c.conn.open) { try { c.conn.send({ t: 'bye' }); } catch (e) { } } });
   window.addEventListener('beforeunload', e => {
