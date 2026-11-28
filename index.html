@@ -773,6 +773,69 @@ input,select{font-family:inherit;color:inherit}
 .sitter[data-rel="3"] .throw-pop{left:auto;right:12px;transform:none}
 .sitter.pop-open{z-index:41}
 
+
+/* ===== 整蠱道具＋指名寸爆互動系統 ===== */
+.throw-pop{width:288px;padding:10px 11px 11px}
+.pop-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px}
+.pop-tab{height:28px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  font-size:13px;color:var(--mute);transition:all .14s;display:flex;align-items:center;justify-content:center;gap:3px}
+.pop-tab:hover{border-color:rgba(232,211,163,.5);color:var(--ivory)}
+.pop-tab.on{border-color:var(--gold2);background:rgba(201,169,110,.2);color:var(--gold2);font-weight:700}
+.prank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.prank-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:10px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ivory);font-size:12px;transition:all .14s}
+.prank-btn b{font-size:23px;line-height:1.1;font-weight:400}
+.prank-btn:hover{border-color:var(--gold2);background:rgba(201,169,110,.18);transform:translateY(-2px)}
+.prank-btn:active{transform:scale(.95)}
+.roast-list{display:flex;flex-direction:column;gap:5px;max-height:208px;overflow-y:auto}
+.roast-list::-webkit-scrollbar{width:5px}.roast-list::-webkit-scrollbar-thumb{background:rgba(201,169,110,.25);border-radius:3px}
+.roast-btn{text-align:left;padding:7px 10px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.035);
+  color:var(--ivory);font-size:13px;line-height:1.35;transition:all .14s}
+.roast-btn:hover{border-color:#ff8495;background:rgba(224,66,88,.18);color:#fff;transform:translateX(2px)}
+
+/* 整蠱飛行物件與中招爆濺特效 */
+.prank-fly{position:fixed;z-index:48;pointer-events:none;font-size:44px;line-height:1;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.prank-splat{position:fixed;z-index:47;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(.2);
+  animation:splatOut .95s cubic-bezier(.16,1,.3,1) forwards}
+.prank-splat.poop{width:110px;height:110px;background:radial-gradient(circle,rgba(122,82,34,.85) 0 42%,rgba(96,158,52,.55) 65%,transparent 75%)}
+.prank-splat.egg{width:116px;height:116px;background:radial-gradient(circle,#ffcb2b 0 28%,#fff9e6 29% 56%,transparent 72%)}
+.prank-splat.tomato{width:118px;height:118px;background:radial-gradient(circle,#e02838 0 44%,#ff6b78 60%,transparent 74%)}
+.prank-splat.water{width:124px;height:124px;background:radial-gradient(circle,rgba(122,222,255,.78) 0 38%,rgba(195,242,255,.45) 62%,transparent 75%)}
+.prank-splat.clown{width:124px;height:124px;background:radial-gradient(circle,rgba(255,214,74,.65) 0 35%,rgba(255,82,126,.45) 62%,transparent 76%)}
+@keyframes splatOut{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+  70%{opacity:.85;transform:translate(-50%,-44%) scale(1.02)}
+  100%{opacity:0;transform:translate(-50%,-30%) scale(.95)}
+}
+.prank-drop{position:fixed;z-index:48;pointer-events:none;font-size:22px;line-height:1;
+  transition:transform .65s cubic-bezier(.15,.8,.3,1),opacity .65s ease-out}
+
+/* 角色被整蠱／被寸爆嘅新表情動畫 */
+.sitter.m-stink .s-head .ava-art,.ava.m-stink .ava-art{filter:hue-rotate(55deg) saturate(1.5) brightness(.88);animation:avaNerv .26s linear infinite}
+.sitter.m-stink .s-chair{border-color:#84c94b!important;box-shadow:0 0 28px rgba(132,201,75,.75)!important}
+
+.sitter.m-splat .s-head .ava-art,.ava.m-splat .ava-art{animation:avaBonk .65s both;filter:contrast(1.15) saturate(1.25)}
+.sitter.m-splat .s-chair{border-color:#ff9b42!important;box-shadow:0 0 26px rgba(255,155,66,.75)!important}
+
+.sitter.m-clown .s-head .ava-art,.ava.m-clown .ava-art{animation:avaWiggle .65s ease-in-out infinite}
+.sitter.m-clown .s-chair{border-color:#ff6ba9!important;box-shadow:0 0 30px rgba(255,107,169,.8)!important}
+.sitter.m-clown .s-head .ava-badge{font-size:32px;top:-22px;right:50%;transform:translateX(50%);animation:clownHat .55s ease-in-out infinite alternate}
+@keyframes clownHat{from{transform:translateX(50%) rotate(-10deg) scale(1)}to{transform:translateX(50%) rotate(10deg) scale(1.12)}}
+
+.sitter.m-wet .s-head .ava-art,.ava.m-wet .ava-art{filter:hue-rotate(15deg) brightness(1.08) saturate(1.15);animation:avaNerv .18s linear infinite}
+.sitter.m-wet .s-chair{border-color:#68d4ff!important;box-shadow:0 0 28px rgba(104,212,255,.8)!important}
+
+.sitter.m-roasted .s-head .ava-art,.ava.m-roasted .ava-art{animation:avaRoast .35s ease-in-out infinite;filter:saturate(1.45) contrast(1.1)}
+.sitter.m-roasted .s-chair{border-color:#ff455b!important;box-shadow:0 0 32px rgba(255,69,91,.9)!important}
+@keyframes avaRoast{0%,100%{transform:translate(0,0) rotate(-6deg) scale(1.04)}50%{transform:translate(0,-6px) rotate(6deg) scale(1.1)}}
+
+.bubble.roast{background:linear-gradient(180deg,#fff2f4,#ffdce1);color:#5c0d18;border:1.5px solid #e04258;
+  box-shadow:0 12px 34px rgba(224,66,88,.45)}
+.bubble.roast::after{border-top-color:#ffdce1}
+.sitter[data-rel="2"] .bubble.roast::after{border-top-color:transparent;border-bottom-color:#fff2f4}
+
 </style>
 </head>
 <body>
@@ -917,53 +980,381 @@ input,select{font-family:inherit;color:inherit}
 
   const sortByStrength = list => list.sort((x, y) => (x.a.type - y.a.type) || (strength(x.a) - strength(y.a)));
 
-  /* 電腦玩家 / 提示 */
+  /* 電腦玩家（高手級 AI：記牌＋手牌拆解＋控場算殺＋防禦頂牌） / 提示 */
+  function buildTracker(hand, played) {
+    const seen = new Uint8Array(52);
+    hand.forEach(c => { seen[c] = 1; });
+    if (played) played.forEach(c => { seen[c] = 1; });
+    const unseen = [];
+    const byR = Array.from({ length: 13 }, () => []);
+    const byS = [0, 0, 0, 0];
+    for (let c = 0; c < 52; c++) {
+      if (!seen[c]) {
+        unseen.push(c);
+        byR[rk(c)].push(c);
+        byS[st(c)]++;
+      }
+    }
+    const maxUnseen = unseen.length ? unseen[unseen.length - 1] : -1;
+    const secondUnseen = unseen.length > 1 ? unseen[unseen.length - 2] : -1;
+    let maxPairCard = -1, secondPairCard = -1, maxTripleRank = -1, maxQuadRank = -1;
+    for (let r = 12; r >= 0; r--) {
+      const g = byR[r];
+      if (g.length >= 2) {
+        const top = g[g.length - 1];
+        if (maxPairCard < 0) maxPairCard = top;
+        else if (secondPairCard < 0) secondPairCard = top;
+      }
+      if (g.length >= 3 && maxTripleRank < 0) maxTripleRank = r;
+      if (g.length === 4 && maxQuadRank < 0) maxQuadRank = r;
+    }
+    const maxSuitCnt = Math.max(...byS);
+    return {
+      unseen, count: unseen.length, byR, byS,
+      maxUnseen, secondUnseen, maxPairCard, secondPairCard,
+      maxTripleRank, maxQuadRank, maxSuitCnt
+    };
+  }
+
+  function isBoss(a, tr) {
+    if (!a) return false;
+    if (a.type === 1) return a.key > tr.maxUnseen;
+    if (a.type === 2) return a.key > tr.maxPairCard;
+    if (a.type === 3) return a.key > tr.maxTripleRank;
+    if (a.type === 5) {
+      if (a.cat === 4) return true; // 同花順幾乎必大
+      if (a.cat === 3) return a.key > tr.maxQuadRank;
+      if (a.cat === 2) return tr.maxQuadRank < 0 && a.key > tr.maxTripleRank;
+      if (a.cat === 1) return tr.maxQuadRank < 0 && tr.maxTripleRank < 0 && tr.maxSuitCnt < 5;
+      if (a.cat === 0) return tr.count < 5;
+    }
+    return false;
+  }
+
+  function isNearBoss(a, tr) {
+    if (isBoss(a, tr)) return true;
+    if (a.type === 1) return a.key > tr.secondUnseen;
+    if (a.type === 2) return a.key > tr.secondPairCard;
+    if (a.type === 5) return a.cat >= 3 || (a.cat === 2 && a.key >= 9);
+    return false;
+  }
+
+  /* 快速提取手牌中最有價值嘅 5 張牌型（供手牌拆解估值用，極速無卡頓） */
+  function fastFives(hand, rules) {
+    if (hand.length < 5) return [];
+    const byR = Array.from({ length: 13 }, () => []);
+    const byS = [[], [], [], []];
+    hand.forEach(c => { byR[rk(c)].push(c); byS[st(c)].push(c); });
+    const out = [], seen = new Set();
+    const add = cs => {
+      const s = [...cs].sort(asc), k = s.join(',');
+      if (seen.has(k)) return;
+      const a = analyze(s, rules);
+      if (a && a.type === 5) { seen.add(k); out.push({ cards: s, a }); }
+    };
+    const singles = [];
+    for (let r = 0; r < 13; r++) if (byR[r].length === 1) singles.push(byR[r][0]);
+    const kickers = singles.length ? singles.slice(0, 2) : hand.slice(0, 2);
+    // 四條
+    for (let r = 0; r < 13; r++) {
+      if (byR[r].length === 4) {
+        for (const k of kickers) if (rk(k) !== r) add([...byR[r], k]);
+        if (!kickers.some(k => rk(k) !== r)) {
+          const fb = hand.find(c => rk(c) !== r);
+          if (fb != null) add([...byR[r], fb]);
+        }
+      }
+    }
+    // 俘佬
+    const pairs = [];
+    for (let r = 0; r < 13; r++) if (byR[r].length === 2) pairs.push(byR[r]);
+    if (!pairs.length) for (let r = 0; r < 13; r++) if (byR[r].length >= 2) pairs.push(byR[r].slice(0, 2));
+    for (let r = 0; r < 13; r++) {
+      if (byR[r].length >= 3) {
+        const tri = byR[r].slice(0, 3);
+        let added = 0;
+        for (const pr of pairs) {
+          if (rk(pr[0]) !== r) { add([...tri, ...pr]); if (++added >= 2) break; }
+        }
+      }
+    }
+    // 花（取最細5張＋最大5張）
+    for (let s = 0; s < 4; s++) {
+      const g = byS[s];
+      if (g.length >= 5) {
+        add(g.slice(0, 5));
+        if (g.length > 5) add(g.slice(g.length - 5));
+      }
+    }
+    // 蛇（含 A2345 / 23456）
+    const pats = [];
+    for (let i = 0; i <= 7; i++) pats.push([i, i + 1, i + 2, i + 3, i + 4]);
+    if (rules.lowStraights) { pats.push([0, 1, 2, 3, 12], [0, 1, 2, 11, 12]); }
+    for (const pat of pats) {
+      if (pat.every(r => byR[r].length > 0)) {
+        // 優先揀單張（唔拆對子）
+        const pick = pat.map(r => byR[r][0]);
+        add(pick);
+        // 同時檢查有冇同花順
+        for (let s = 0; s < 4; s++) {
+          const sf = pat.map(r => byR[r].find(c => st(c) === s));
+          if (sf.every(x => x != null)) add(sf);
+        }
+      }
+    }
+    return out;
+  }
+
+  /* 評估剩餘手牌嘅「出完所需手數、控場數、輸手數、廢牌懲罰」 */
+  function evalNonFive(rem, tr) {
+    const byR = Array.from({ length: 13 }, () => []);
+    rem.forEach(c => byR[rk(c)].push(c));
+    let turns = 0, controls = 0, near = 0, trashPen = 0, power = 0;
+    for (let r = 0; r < 13; r++) {
+      const g = byR[r];
+      if (!g.length) continue;
+      if (g.length === 1) {
+        const c = g[0];
+        turns++;
+        if (c > tr.maxUnseen) controls++;
+        else if (c > tr.secondUnseen) near++;
+        if (r <= 6) trashPen += (8 - r) * 1.35;
+        else if (r <= 9) trashPen += (10 - r) * 0.8;
+        if (r === 12) power += (c === 51 ? 20 : 14);
+        else if (r === 11) power += 6.5;
+        else if (r === 10) power += 2.2;
+      } else if (g.length === 2) {
+        turns++;
+        const top = g[1];
+        if (top > tr.maxPairCard) controls++;
+        else if (top > tr.secondPairCard) near++;
+        if (r <= 5) trashPen += (6 - r) * 1.1;
+        if (r === 12) power += 30;
+        else if (r === 11) power += 13;
+        else if (r === 10) power += 5;
+      } else if (g.length === 3) {
+        turns++;
+        if (r > tr.maxTripleRank) controls++;
+        if (r === 12) power += 42;
+        else if (r === 11) power += 19;
+        else if (r === 10) power += 8;
+      } else {
+        // 4 張：當兩對或者四條潛力
+        turns += 2;
+        controls += (r >= 10 ? 2 : 1);
+        power += (r === 12 ? 55 : r === 11 ? 26 : 14);
+      }
+    }
+    return { turns, controls, near, trashPen, power };
+  }
+
+  function scoreDecomp(turns, controls, near, trashPen, power, remLen) {
+    const losers = Math.max(0, turns - controls);
+    return -turns * 28 - losers * 24 + controls * 22 + near * 9 + power - trashPen - remLen * 1.5;
+  }
+
+  function evalHand(rem, tr, rules) {
+    if (!rem.length) return { score: 100000, turns: 0, controls: 0, losers: 0 };
+    const b0 = evalNonFive(rem, tr);
+    let best = {
+      score: scoreDecomp(b0.turns, b0.controls, b0.near, b0.trashPen, b0.power, rem.length),
+      turns: b0.turns, controls: b0.controls, losers: Math.max(0, b0.turns - b0.controls)
+    };
+    if (rem.length < 5) return best;
+
+    const fives = fastFives(rem, rules);
+    const fiveBonus = a => (isBoss(a, tr) ? 1 : 0);
+    const fivePower = a => a.cat === 4 ? 26 : a.cat === 3 ? 20 : a.cat === 2 ? (8 + a.key * 0.5) : a.cat === 1 ? 4 : 2;
+
+    for (let i = 0; i < fives.length; i++) {
+      const f1 = fives[i];
+      const rem1 = rem.filter(c => !f1.cards.includes(c));
+      const b1 = evalNonFive(rem1, tr);
+      const t1 = 1 + b1.turns, c1 = fiveBonus(f1.a) + b1.controls;
+      const n1 = (isNearBoss(f1.a, tr) && !fiveBonus(f1.a) ? 1 : 0) + b1.near;
+      const s1 = scoreDecomp(t1, c1, n1, b1.trashPen, b1.power + fivePower(f1.a), rem.length);
+      if (s1 > best.score) best = { score: s1, turns: t1, controls: c1, losers: Math.max(0, t1 - c1) };
+
+      if (rem1.length >= 5) {
+        const fives2 = fastFives(rem1, rules);
+        for (let j = 0; j < fives2.length; j++) {
+          const f2 = fives2[j];
+          const rem2 = rem1.filter(c => !f2.cards.includes(c));
+          const b2 = evalNonFive(rem2, tr);
+          const t2 = 2 + b2.turns, c2 = fiveBonus(f1.a) + fiveBonus(f2.a) + b2.controls;
+          const n2 = n1 - b1.near + (isNearBoss(f2.a, tr) && !fiveBonus(f2.a) ? 1 : 0) + b2.near;
+          const s2 = scoreDecomp(t2, c2, n2, b2.trashPen, b2.power + fivePower(f1.a) + fivePower(f2.a), rem.length);
+          if (s2 > best.score) best = { score: s2, turns: t2, controls: c2, losers: Math.max(0, t2 - c2) };
+        }
+      }
+    }
+    return best;
+  }
+
+  /* 必勝算殺檢查：檢查某組剩牌係咪可以用「1 手」或者「絕對大牌 + 1 手」直接清袋 */
+  function forcedWinDepth(rem, tr, rules, depth) {
+    if (!rem.length) return 0;
+    if (analyze(rem, rules)) return 1;
+    if (depth <= 1 || rem.length > 10) return 99;
+    const combos = allCombos(rem, rules);
+    for (const x of combos) {
+      if (x.cards.length === rem.length) return 1;
+      if (isBoss(x.a, tr)) {
+        const left = rem.filter(c => !x.cards.includes(c));
+        const d = forcedWinDepth(left, tr, rules, depth - 1);
+        if (d < 99) return 1 + d;
+      }
+    }
+    return 99;
+  }
+
   function aiChoose(ctx, oppCounts, opts) {
     opts = opts || {};
     const L = legal(ctx);
     if (!L.length) return null;
     const hand = ctx.hand;
+    const rules = ctx.rules || DEFAULT_RULES;
+    const tr = buildTracker(hand, ctx.played);
     const minOpp = oppCounts && oppCounts.length ? Math.min(...oppCounts) : 13;
-    const rc = {};
-    hand.forEach(c => { rc[rk(c)] = (rc[rk(c)] || 0) + 1; });
+    const nextCount = ctx.nextCount || 13;
+
+    // 1. 一手清袋必出
     const finisher = L.find(x => x.cards.length === hand.length);
     if (finisher) return finisher;
 
-    if (ctx.leading) {
-      const low = Math.min(...hand);
-      const withLow = L.filter(x => x.cards.includes(low));
-      const pool = withLow.length ? withLow : L;
-      const by = t => pool.filter(x => x.a.type === t);
-      const rankSum = x => x.cards.reduce((s, c) => s + (rk(c) < 11 ? rk(c) : rk(c) === 11 ? 18 : 26), 0);
-      const fives = by(5).sort((x, y) => rankSum(x) - rankSum(y));
-      const nextDanger = ctx.rules.lastOneRule && ctx.nextCount === 1;
-      if (fives.length && (rankSum(fives[0]) < 40 || hand.length <= 6)) return fives[0];
-      if (by(3).length) return by(3)[0];
-      if (by(2).length) return by(2)[0];
-      if (nextDanger) {
-        const multi = sortByStrength(L.filter(x => x.a.type > 1));
-        if (multi.length) return multi[0];
+    // 2. 必勝算殺（2–3 手穩贏路線：先出絕對大牌搶晒牌權，跟手清袋）
+    if (hand.length <= 10) {
+      let bestKill = null, bestDepth = 99;
+      for (const x of L) {
+        const rem = hand.filter(c => !x.cards.includes(c));
+        if (ctx.leading) {
+          if (isBoss(x.a, tr)) {
+            const d = forcedWinDepth(rem, tr, rules, 2);
+            if (d < bestDepth) { bestDepth = d; bestKill = x; }
+          }
+        } else {
+          // 跟牌如果打完手牌係絕對大牌或者直接剩 1–2 手穩贏，即刻搶權！
+          if (isBoss(x.a, tr)) {
+            const d = forcedWinDepth(rem, tr, rules, 2);
+            if (d < bestDepth) { bestDepth = d; bestKill = x; }
+          } else if (analyze(rem, rules) && isBoss(analyze(rem, rules), tr)) {
+            // 如果呢手搶完之後對手 Pass，就穩贏；就算搶唔到都只剩 boss
+            if (2 < bestDepth) { bestDepth = 2; bestKill = x; }
+          }
+        }
       }
-      const singles = by(1);
-      if (singles.length) return singles[0];
-      return sortByStrength(L)[0];
+      if (bestKill) return bestKill;
     }
 
-    let opts2 = sortByStrength(L.slice());
-    const t = ctx.table.a.type;
-    if (t === 1) {
-      const loose = opts2.filter(x => rc[rk(x.cards[0])] === 1);
-      if (loose.length && !(minOpp <= 2)) opts2 = loose.concat(opts2.filter(x => !loose.includes(x)));
-    } else if (t === 2) {
-      const clean = opts2.filter(x => rc[rk(x.cards[0])] === 2);
-      if (clean.length) opts2 = clean.concat(opts2.filter(x => !clean.includes(x)));
+    // 3. 為所有合法出牌進行綜合戰術評分
+    const baseEval = evalHand(hand, tr, rules);
+    const avgRk = cs => cs.reduce((s, c) => s + rk(c), 0) / cs.length;
+    const has2 = cs => cs.some(c => rk(c) === 12);
+    const hasAce = cs => cs.some(c => rk(c) === 11);
+
+    if (ctx.leading) {
+      let best = null, bestScore = -1e9;
+      for (const x of L) {
+        const rem = hand.filter(c => !x.cards.includes(c));
+        const ev = evalHand(rem, tr, rules);
+        let sc = ev.score;
+        const a = x.a, avg = avgRk(x.cards), boss = isBoss(a, tr);
+
+        // 優先出細牌清垃圾，留住大牌控場
+        sc -= avg * 2.2;
+        if (x.cards.length === 5) {
+          sc += 18;
+          if (!has2(x.cards) && !hasAce(x.cards)) sc += 10;
+          if (a.cat >= 3 && minOpp > 4) sc -= 18; // 四條/同花順唔好輕易開局白白出晒
+        } else if (x.cards.length === 3) {
+          sc += 10;
+        } else if (x.cards.length === 2) {
+          sc += 6;
+        }
+
+        // 唔好開局就浪費絕對大牌（除非準備清袋或者防下家報一張）
+        if (boss && ev.losers >= 2 && nextCount > 1) sc -= 26;
+        if (has2(x.cards) && a.type <= 2 && hand.length > 4 && nextCount > 1) sc -= 22;
+
+        // 防禦戰術：下家報一張，強烈避免出單張，出對/三條/五張鎖死佢！
+        if (nextCount === 1) {
+          if (a.type > 1) sc += 75;
+          else sc += rk(x.cards[0]) * 3.5; // 逼於無奈出單張就一定要頂大
+        } else if (minOpp === 1) {
+          if (a.type > 1) sc += 45;
+          else if (avg <= 8) sc -= 30; // 唔好放細單張俾報牌嘅對手
+        }
+
+        // 防禦戰術：對手剩 2 張（好大機會揸住一對），避免送細對子
+        if (minOpp === 2 && a.type === 2 && rk(x.cards[0]) < 10) sc -= (nextCount === 2 ? 38 : 24);
+        // 對手剩 3 張，避免送細三條
+        if (minOpp === 3 && a.type === 3 && rk(x.cards[0]) < 9) sc -= 22;
+        // 對手剩 5 張，避免送超細蛇
+        if (minOpp === 5 && a.type === 5 && a.cat === 0 && a.key < 24 && hand.length > 6) sc -= 14;
+
+        // 如果自己已經只剩 2 手（1 手大牌＋1 手細牌）而唔係全 boss，睇對手張數決定係咪先探細牌
+        if (ev.turns === 1 && !boss && minOpp >= 3) sc += 8;
+
+        if (opts.random !== false) sc += (Math.random() - 0.5) * 1.4;
+        if (sc > bestScore) { bestScore = sc; best = x; }
+      }
+      return best;
     }
-    const choice = opts2[0];
-    if (opts.random !== false && minOpp > 3 && hand.length > 5) {
-      const big = choice.cards.some(c => rk(c) === 12) || (choice.a.type === 5 && choice.a.cat >= 3);
-      if (big && Math.random() < 0.6) return null;
+
+    // 4. 跟牌決策（同 PASS 嘅估值比較）
+    const tType = ctx.table.a.type;
+    const tAvg = avgRk(ctx.table.cards);
+    // 危急程度決定應唔應該「忍牌（Pass）」
+    let passBonus = 0;
+    if (minOpp === 1 && tType === 1) passBonus = -120;         // 有人報一張仲出單張，死都要頂！
+    else if (minOpp === 1) passBonus = -45;
+    else if (minOpp === 2 && tType === 2) passBonus = -85;     // 有人剩兩張仲出對，必須頂！
+    else if (minOpp === 2) passBonus = -35;
+    else if (minOpp <= 4) passBonus = -22;
+    else if (minOpp <= 6) passBonus = -6;
+    else passBonus = 4;                                        // 前期安全，保護好牌型同 2
+
+    const passScore = baseEval.score + passBonus;
+    let best = null, bestScore = passScore;
+
+    for (const x of L) {
+      const rem = hand.filter(c => !x.cards.includes(c));
+      const ev = evalHand(rem, tr, rules);
+      let sc = ev.score;
+      const a = x.a, boss = isBoss(a, tr);
+
+      // 贏牌權獎勵：如果打完呢手好大機會拎到主導權（大牌／對方難接），而自己有好牌要出
+      if (boss) {
+        sc += (ev.losers <= 1 ? 34 : ev.turns <= 3 ? 22 : 12);
+      } else if (isNearBoss(a, tr)) {
+        sc += (minOpp <= 4 ? 14 : 6);
+      }
+
+      // 下家報一張而枱面係單張：唔好只係用張細 7/8 蓋張 6 送頭俾下家，要頂高牌（K/A/2）！
+      if (nextCount === 1 && tType === 1) {
+        sc += rk(x.cards[0]) * 5.2;
+        if (rk(x.cards[0]) >= 10) sc += 32;
+        if (boss) sc += 40;
+      } else if (minOpp === 1 && tType === 1) {
+        sc += rk(x.cards[0]) * 3.0;
+      } else {
+        // 正常情況：用最經濟嘅牌去壓（唔好殺雞用牛刀）
+        sc -= avgRk(x.cards) * 1.4;
+      }
+
+      // 前期避免用 2 壓細牌（除非自己手牌少或者已經穩贏）
+      if (minOpp >= 6 && hand.length >= 7 && has2(x.cards) && tAvg < 10 && ev.losers >= 2) {
+        sc -= 26;
+      }
+      // 壓五張牌可以一口氣消 5 張，額外加分
+      if (tType === 5) sc += 16;
+      // 自己剩好少牌時積極出擊
+      if (hand.length <= 5) sc += 18;
+
+      if (opts.random !== false) sc += (Math.random() - 0.5) * 1.2;
+      if (sc > bestScore) { bestScore = sc; best = x; }
     }
-    return choice;
+    return best;
   }
 
   function hints(ctx, oppCounts) {
@@ -1062,7 +1453,8 @@ input,select{font-family:inherit;color:inherit}
     return {
       hand: S.hands[seat], table: S.table, leading,
       mustCard: S.firstPlay && S.rules.d3First && S.hands[seat].includes(S.startCard) ? S.startCard : -1,
-      nextCount: S.hands[nextSeat(S, seat)].length, rules: S.rules
+      nextCount: S.hands[nextSeat(S, seat)].length, rules: S.rules,
+      played: S.played
     };
   }
 
@@ -1176,7 +1568,8 @@ input,select{font-family:inherit;color:inherit}
     return {
       hand, table: v.table, leading: !v.table || v.table.seat === v.you,
       mustCard: v.firstPlay && v.rules.d3First && hand.includes(v.startCard) ? v.startCard : -1,
-      nextCount: v.counts[nextOf(v.active, v.you)], rules: v.rules
+      nextCount: v.counts[nextOf(v.active, v.you)], rules: v.rules,
+      played: v.played
     };
   }
 
@@ -1247,7 +1640,30 @@ input,select{font-family:inherit;color:inherit}
     '屌，又 Pass？！',
     '真係好撚黑仔呀！',
     '贏撚硬，唔使玩啦！',
-    '多謝老細，派錢呀！'
+    '多謝老細，派錢呀！',
+    '你阿婆出牌都快過你啦！',
+    '係咪唔識計數呀柒頭！',
+    '仲諗？諗到聽朝都輸啦！',
+    '多謝晒，你真係我財神爺！'
+  ];
+  const PRANKS = [
+    { id: 'poop', icon: '💩', name: '掟大舊屎', hit: '食屎啦！', mood: 'stink', badge: '🤢', dur: 4000, drops: ['💩', '🪰', '💨', '🤢'] },
+    { id: 'egg', icon: '🥚', name: '掟臭雞蛋', hit: '蛋散！', mood: 'splat', badge: '🍳', dur: 3600, drops: ['🍳', '💛', '🥚', '💫'] },
+    { id: 'slipper', icon: '🩴', name: '飛拖鞋', hit: '打柒你！', mood: 'bonk', badge: '💥', dur: 2200, drops: ['💥', '⭐', '💫', '💢'], stars: true, flash: true, shake: true },
+    { id: 'clown', icon: '🤡', name: '派小丑帽', hit: '柒頭！', mood: 'clown', badge: '🤡', dur: 5000, drops: ['🤡', '🎪', '🎈', '🤣'] },
+    { id: 'tomato', icon: '🍅', name: '爛番茄', hit: '收皮啦！', mood: 'splat', badge: '🍅', dur: 3500, drops: ['🍅', '💢', '🔴', '💦'] },
+    { id: 'water', icon: '🔫', name: '水槍射面', hit: '醒未呀！', mood: 'wet', badge: '💦', dur: 3600, drops: ['💦', '💧', '🫧', '🌊'] }
+  ];
+  const PRANK_MAP = Object.fromEntries(PRANKS.map(p => [p.id, p]));
+  const ROASTS = [
+    '{t}，你係咪用腳打牌㗎？',
+    '{t}，收皮啦柒頭！',
+    '{t}，打慢啲啦，聽朝先出呀？',
+    '{t}，點解可以咁撚廢㗎！',
+    '{t}，準備定俾我三炒啦！',
+    '屌你老母 {t}，出牌未呀！',
+    '{t}，唔識玩就返屋企瞓啦！',
+    '{t}，多謝你派錢呀水魚！'
   ];
   const DIR = ['你', '下家', '對家', '上家'];
   let logoN = 0;
@@ -1337,6 +1753,31 @@ input,select{font-family:inherit;color:inherit}
     emojiPop() {
       this.boom(340, 680, 0.11, 0.16);
       this.tone(880, 0.14, 0.05, 'sine', 0.05);
+    },
+    prank(kind) {
+      if (kind === 'poop') {
+        this.boom(145, 52, 0.28, 0.55);
+        this.noise(0.24, 520, 1.4, 0.65);
+        this.tone(95, 0.22, 0.16, 'sawtooth', 0.04);
+      } else if (kind === 'egg' || kind === 'tomato') {
+        this.noise(0.16, 1750, 0.85, 0.72);
+        this.boom(240, 88, 0.15, 0.35);
+        this.noise(0.12, 950, 1.2, 0.45, 0.05);
+      } else if (kind === 'slipper') {
+        this.noise(0.09, 2600, 0.55, 0.95);
+        this.boom(210, 52, 0.22, 0.68);
+        this.tone(620, 0.09, 0.12, 'square', 0.01);
+      } else if (kind === 'clown') {
+        [0, 0.17].forEach(d => {
+          this.tone(440, 0.13, 0.14, 'sawtooth', d);
+          this.tone(554, 0.13, 0.12, 'sawtooth', d + 0.02);
+        });
+      } else if (kind === 'water') {
+        [0, 0.09, 0.18].forEach(d => {
+          this.noise(0.08, 3400 + d * 2000, 1.8, 0.38, d);
+          this.boom(480, 920, 0.07, 0.12, d);
+        });
+      }
     },
     vibrate(pat) { try { if (navigator.vibrate) navigator.vibrate(pat); } catch (e) { } },
     speak(text, seat) {
@@ -1597,7 +2038,7 @@ input,select{font-family:inherit;color:inherit}
   class Host {
     constructor(code, opts) {
       opts = opts || {};
-      this.code = code; this.solo = !!opts.solo; this.conns = new Map(); this.timer = null; this.deadline = 0; this.dealUntil = 0; this.closed = false;
+      this.code = code; this.solo = !!opts.solo; this.conns = new Map(); this.timer = null; this.deadline = 0; this.dealUntil = 0; this.closed = false; this.cool = {};
       if (opts.restore) {
         this.S = opts.restore;
         this.S.seats.forEach(p => { if (p && !p.isBot) p.connected = false; });
@@ -1755,6 +2196,54 @@ input,select{font-family:inherit;color:inherit}
           }
           return;
         }
+        case 'prank': {
+          if (S.phase !== 'playing' && S.phase !== 'settle') return;
+          const target = +m.target, kind = String(m.kind || '');
+          if (!PRANK_MAP[kind]) return;
+          if (target === seat || target < 0 || target > 3 || !S.seats[target] || !(S.active || []).includes(target)) return;
+          const now = Date.now();
+          if (now - (this.cool['p' + seat] || 0) < 1400) return this.err(seat, '掟太快喇，唞半秒先啦！');
+          this.cool['p' + seat] = now;
+          this.event({ k: 'prank', from: seat, to: target, kind });
+          if (S.seats[target].isBot && Math.random() < 0.6) {
+            setTimeout(() => {
+              if (this.closed || !this.S.seats[target] || !this.S.seats[seat]) return;
+              const r = Math.random();
+              if (r < 0.45) {
+                const rev = PRANKS[Math.floor(Math.random() * PRANKS.length)].id;
+                this.event({ k: 'prank', from: target, to: seat, kind: rev });
+              } else {
+                const idx = Math.floor(Math.random() * ROASTS.length);
+                this.event({ k: 'roast', from: target, to: seat, text: ROASTS[idx].replace('{t}', this.S.seats[seat].name) });
+              }
+            }, 1150);
+          }
+          return;
+        }
+        case 'roast': {
+          if (S.phase !== 'playing' && S.phase !== 'settle') return;
+          const target = +m.target, idx = +m.idx;
+          if (!(idx >= 0 && idx < ROASTS.length)) return;
+          if (target === seat || target < 0 || target > 3 || !S.seats[target] || !(S.active || []).includes(target)) return;
+          const now = Date.now();
+          if (now - (this.cool['r' + seat] || 0) < 1800) return this.err(seat, '講慢啲啦，抖啖氣先再寸！');
+          this.cool['r' + seat] = now;
+          const text = ROASTS[idx].replace('{t}', S.seats[target].name);
+          this.event({ k: 'roast', from: seat, to: target, text });
+          if (S.seats[target].isBot && Math.random() < 0.55) {
+            setTimeout(() => {
+              if (this.closed || !this.S.seats[target] || !this.S.seats[seat]) return;
+              if (Math.random() < 0.5) {
+                const rev = ['slipper', 'poop', 'clown', 'egg'][Math.floor(Math.random() * 4)];
+                this.event({ k: 'prank', from: target, to: seat, kind: rev });
+              } else {
+                const idx2 = Math.floor(Math.random() * ROASTS.length);
+                this.event({ k: 'roast', from: target, to: seat, text: ROASTS[idx2].replace('{t}', this.S.seats[seat].name) });
+              }
+            }, 1300);
+          }
+          return;
+        }
         case 'songAdd': {
           const id = parseYT(m.id); if (!id) return this.err(seat, '無效嘅 YouTube 連結');
           if (!S.jukebox) S.jukebox = { current: null, queue: [] };
@@ -1843,13 +2332,32 @@ input,select{font-family:inherit;color:inherit}
     autoMove(seat, timeout) {
       const S = this.S; if (S.phase !== 'playing' || S.turn !== seat) return;
       const ctx = E.ctxFor(S, seat);
-      const opp = [0, 1, 2, 3].filter(x => x !== seat).map(x => S.hands[x].length);
+      const act = S.active || [0, 1, 2, 3].filter(i => S.seats[i]);
+      const opp = act.filter(x => x !== seat).map(x => S.hands[x].length);
       let ch = null;
       if (timeout) { if (ctx.leading) ch = E.hints(ctx, opp)[0]; }   // 超時：有牌喺枱就 Pass，要開局就出最細合法牌
       else { ch = E.aiChoose(ctx, opp, { random: true }); if (!ch && ctx.leading) ch = E.hints(ctx, opp)[0]; }
+      const prevSeat = S.table ? S.table.seat : -1;
       const r = ch ? E.play(S, seat, ch.cards) : E.pass(S, seat);
       if (timeout) this.event({ k: 'toast', text: S.seats[seat].name + ' 超時，' + (ch ? '自動出牌' : '自動 Pass') });
-      if (r.ok) this.after();
+      if (r.ok) {
+        this.after();
+        // 高手電腦出大牌或贏局時偶爾寸下人
+        if (!timeout && S.seats[seat] && S.seats[seat].isBot) {
+          if (r.ended && Math.random() < 0.7) {
+            setTimeout(() => { if (!this.closed) this.event({ k: 'chat', seat, text: ['贏撚硬，唔使玩啦！', '多謝老細，派錢呀！', '收皮啦柒頭！'][Math.floor(Math.random() * 3)] }); }, 500);
+          } else if (ch && ((ch.a.type === 5 && ch.a.cat >= 2) || (ch.a.type === 1 && ch.cards[0] === 51)) && Math.random() < 0.3) {
+            setTimeout(() => {
+              if (this.closed) return;
+              if (prevSeat >= 0 && prevSeat !== seat && this.S.seats[prevSeat] && Math.random() < 0.5) {
+                this.event({ k: 'roast', from: seat, to: prevSeat, text: ROASTS[Math.floor(Math.random() * 4)].replace('{t}', this.S.seats[prevSeat].name) });
+              } else {
+                this.event({ k: 'emoji', seat, emoji: ['😎', '🔥', '🤑', '🤣'][Math.floor(Math.random() * 4)] });
+              }
+            }, 350);
+          }
+        }
+      }
     }
     viewFor(seat) {
       const v = E.viewFor(this.S, seat);
@@ -1971,7 +2479,7 @@ input,select{font-family:inherit;color:inherit}
   const App = {
     role: null, host: null, client: null, v: null, sel: new Set(), order: [], screen: 'home',
     tab: 'log', dealing: false, justDealt: false, billHidden: false, hintIdx: -1, comboIdx: {},
-    cache: { key: '' }, bubbles: {}, moods: {}, localDeadline: 0, autoPassKey: '', chatOpen: false, emojiOpen: false, throwTarget: -1,
+    cache: { key: '' }, bubbles: {}, moods: {}, localDeadline: 0, autoPassKey: '', chatOpen: false, emojiOpen: false, throwTarget: -1, actTab: 'prank',
 
     send(m) {
       if (this.role === 'host') this.host.handle(this.host.mySeat, m);
@@ -2003,7 +2511,98 @@ input,select{font-family:inherit;color:inherit}
         this.runEmoji(e.seat, e.emoji);
       } else if (e.k === 'bonk') {
         this.runBonk(e.from, e.to, e.amount);
+      } else if (e.k === 'prank') {
+        this.runPrank(e.from, e.to, e.kind);
+      } else if (e.k === 'roast') {
+        this.bubbles[e.from] = { text: e.text, until: Date.now() + 4200, roast: true };
+        this.setMood(e.from, 'talk', 2300, '💢');
+        Snd.select(); Snd.speak(e.text, e.from);
+        this.renderPlates();
+        setTimeout(() => {
+          if (this.screen === 'game') {
+            this.setMood(e.to, 'roasted', 2400, ['🤬', '💀', '😱'][Math.floor(Math.random() * 3)]);
+            if (this.v && e.to === this.v.you) Snd.vibrate([40, 30, 40]);
+          }
+        }, 320);
+        setTimeout(() => this.renderPlates(), 4300);
       }
+    },
+    runPrank(from, to, kind) {
+      const pk = PRANK_MAP[kind]; if (!pk) return;
+      const p1 = this.avaPos(from), p2 = this.avaPos(to);
+      this.setMood(from, 'throw', 520, '😈');
+      Snd.select();
+
+      const fly = document.createElement('div');
+      fly.className = 'prank-fly';
+      fly.textContent = pk.icon;
+      fly.style.left = (p1.x - 22) + 'px';
+      fly.style.top = (p1.y - 22) + 'px';
+      document.body.appendChild(fly);
+
+      const dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const midX = dx * 0.5, midY = Math.min(dy * 0.5, 0) - (kind === 'water' ? 35 : 105);
+      const spin = kind === 'slipper' ? 1080 : kind === 'water' ? 0 : 540;
+      const dur = kind === 'water' ? 280 : 390;
+      if (fly.animate) {
+        fly.animate([
+          { transform: 'translate(0,0) scale(.75) rotate(0deg)' },
+          { transform: `translate(${midX}px,${midY}px) scale(1.35) rotate(${spin * 0.5}deg)` },
+          { transform: `translate(${dx}px,${dy}px) scale(1.08) rotate(${spin}deg)` }
+        ], { duration: dur, easing: 'cubic-bezier(.22,.58,.32,1)', fill: 'forwards' });
+      } else {
+        fly.style.transform = `translate(${dx}px,${dy}px)`;
+      }
+
+      setTimeout(() => {
+        fly.remove();
+        Snd.prank(kind);
+        if (this.v && to === this.v.you) Snd.vibrate(pk.shake ? [70, 30, 80] : [40, 25, 40]);
+        this.setMood(to, pk.mood, pk.dur, pk.badge, { stars: !!pk.stars, flash: !!pk.flash });
+
+        if (pk.shake) {
+          const arena = $('#arena');
+          if (arena) {
+            arena.classList.remove('shake-light', 'shake-med');
+            void arena.offsetWidth;
+            arena.classList.add('shake-light');
+            setTimeout(() => arena.classList.remove('shake-light'), 380);
+          }
+        }
+
+        if (kind !== 'slipper') {
+          const sp = document.createElement('div');
+          sp.className = 'prank-splat ' + kind;
+          sp.style.left = p2.x + 'px'; sp.style.top = p2.y + 'px';
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 1000);
+        }
+
+        // 飛濺小圖案
+        const drops = pk.drops || [pk.icon];
+        for (let i = 0; i < 8; i++) {
+          const d = document.createElement('div');
+          d.className = 'prank-drop';
+          d.textContent = drops[i % drops.length];
+          d.style.left = (p2.x - 11) + 'px'; d.style.top = (p2.y - 11) + 'px';
+          document.body.appendChild(d);
+          const ang = (Math.PI * 2 * i / 8) + (Math.random() * 0.4 - 0.2);
+          const dist = 48 + Math.random() * 44;
+          requestAnimationFrame(() => {
+            d.style.transform = `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist + 14}px) scale(.55) rotate(${Math.random() * 140 - 70}deg)`;
+            d.style.opacity = '0';
+          });
+          setTimeout(() => d.remove(), 700);
+        }
+
+        const bt = document.createElement('div');
+        bt.className = 'bonk-txt';
+        bt.textContent = pk.hit;
+        bt.style.left = p2.x + 'px';
+        bt.style.top = (p2.top + 2) + 'px';
+        document.body.appendChild(bt);
+        setTimeout(() => bt.remove(), 950);
+      }, dur - 10);
     },
     setMood(seat, mood, ms, badge, opts) {
       opts = opts || {};
@@ -2328,12 +2927,28 @@ input,select{font-family:inherit;color:inherit}
         const mCls = m.mood ? ' m-' + m.mood : '';
         const col = COLORS[p.color] || COLORS.gold;
         const canThrow = canThrowBase && rel !== 0;
-        const b = this.bubbles[s] && this.bubbles[s].until > Date.now() ? `<div class="bubble">${esc(this.bubbles[s].text)}</div>` : '';
+        const bub = this.bubbles[s] && this.bubbles[s].until > Date.now() ? this.bubbles[s] : null;
+        const b = bub ? `<div class="bubble${bub.roast ? ' roast' : ''}">${esc(bub.text)}</div>` : '';
         const popOpen = canThrow && this.throwTarget === s;
+        let tabBody = '';
+        if (popOpen) {
+          if (this.actTab === 'prank') {
+            tabBody = `<div class="prank-grid">${PRANKS.map(pk => `<button class="prank-btn" data-act="prank" data-target="${s}" data-kind="${pk.id}"><b>${pk.icon}</b><span>${pk.name}</span></button>`).join('')}</div>`;
+          } else if (this.actTab === 'roast') {
+            tabBody = `<div class="roast-list">${ROASTS.map((r, i) => `<button class="roast-btn" data-act="roast" data-target="${s}" data-idx="${i}">${esc(r.replace('{t}', p.name))}</button>`).join('')}</div>`;
+          } else {
+            tabBody = `<div class="throw-btns">${[1, 5, 10].map(amt => `<button class="tchip-btn" data-act="throwAmt" data-target="${s}" data-amt="${amt}" ${myChips <= 0 || myChips < amt ? 'disabled' : ''}><span class="tchip-dot v${amt}">${amt}</span><span>掟 ${amt}</span></button>`).join('')}</div>
+              ${myChips <= 0 ? '<div class="throw-warn">負數／冇籌碼，唔准繼續掟！</div>' : myChips < 10 ? `<div class="throw-warn">你剩餘 ${fmt(myChips)} 籌碼（唔准掟到變負數）</div>` : ''}`;
+          }
+        }
         const throwPop = popOpen ? `<div class="throw-pop" data-stop="1">
-          <div class="throw-hd"><span>🎯 掟籌碼向 ${esc(p.name)}</span><button class="btn sm ghost" style="padding:0 5px;height:22px" data-act="closeThrow">✕</button></div>
-          <div class="throw-btns">${[1, 5, 10].map(amt => `<button class="tchip-btn" data-act="throwAmt" data-target="${s}" data-amt="${amt}" ${myChips <= 0 || myChips < amt ? 'disabled' : ''}><span class="tchip-dot v${amt}">${amt}</span><span>掟 ${amt}</span></button>`).join('')}</div>
-          ${myChips <= 0 ? '<div class="throw-warn">負數／冇籌碼，唔准繼續掟！</div>' : myChips < 10 ? `<div class="throw-warn">你剩餘 ${fmt(myChips)} 籌碼（唔准掟到變負數）</div>` : ''}
+          <div class="throw-hd"><span>😈 對 ${esc(p.name)} 出招</span><button class="btn sm ghost" style="padding:0 5px;height:22px" data-act="closeThrow">✕</button></div>
+          <div class="pop-tabs">
+            <button class="pop-tab${this.actTab === 'prank' ? ' on' : ''}" data-act="setActTab" data-tabv="prank">😈 整蠱</button>
+            <button class="pop-tab${this.actTab === 'roast' ? ' on' : ''}" data-act="setActTab" data-tabv="roast">🗣️ 寸爆</button>
+            <button class="pop-tab${this.actTab === 'chip' ? ' on' : ''}" data-act="setActTab" data-tabv="chip">🪙 掟碼</button>
+          </div>
+          ${tabBody}
         </div>` : '';
         const extra = m.stars ? '<span class="ava-stars">💫</span>' : '';
         const flash = m.flash ? '<span class="ava-flash"></span>' : '';
@@ -2347,7 +2962,7 @@ input,select{font-family:inherit;color:inherit}
             <div class="s-head">${avSvg(p.avatar)}${extra}${flash}${badge}</div>
             <div class="s-paws"><i class="s-paw"></i><i class="s-paw"></i></div>
           </div>
-          ${canThrow ? '<span class="s-tip">🎯 掟籌碼</span>' : `<span class="s-self-lbl">${esc(p.name)} · ${esc(avObj(p.avatar).name)}</span>`}
+          ${canThrow ? '<span class="s-tip">😈 整蠱／寸爆</span>' : `<span class="s-self-lbl">${esc(p.name)} · ${esc(avObj(p.avatar).name)}</span>`}
         </div>`;
       }
       box.innerHTML = html;
@@ -2367,7 +2982,7 @@ input,select{font-family:inherit;color:inherit}
           <div class="pchips${this.chipsOf(s) < 0 ? ' neg' : ''}"><i class="coin"></i>${fmt(this.chipsOf(s))} <i class="tag mute" style="margin-left:auto">${esc(avObj(p.avatar).name)}</i></div>
         </div>
         <div class="pcards"><div class="fan">${'<div class="cback"></div>'.repeat(shown)}</div><div class="cnt">${this.dealing ? '' : shown + '<small>張</small>'}</div></div>
-        ${canThrow ? '<span class="throw-hint">🎯 撳掟籌碼</span>' : ''}</div>`;
+        ${canThrow ? '<span class="throw-hint">😈 整蠱／寸爆／掟碼</span>' : ''}</div>`;
     },
     renderMe() {
       const el = $('#meplate'); if (!el) return;
@@ -2790,6 +3405,19 @@ input,select{font-family:inherit;color:inherit}
         App.throwTarget = App.throwTarget === seat ? -1 : seat;
         App.renderPlates(); break;
       case 'closeThrow': App.throwTarget = -1; App.renderPlates(); break;
+      case 'setActTab': App.actTab = t.dataset.tabv || 'prank'; App.renderPlates(); break;
+      case 'prank': {
+        const tgt = +t.dataset.target, kind = t.dataset.kind;
+        App.throwTarget = -1; App.renderPlates();
+        App.send({ t: 'prank', target: tgt, kind });
+        break;
+      }
+      case 'roast': {
+        const tgt = +t.dataset.target, idx = +t.dataset.idx;
+        App.throwTarget = -1; App.renderPlates();
+        App.send({ t: 'roast', target: tgt, idx });
+        break;
+      }
       case 'throwAmt': {
         const tgt = +t.dataset.target, amt = +t.dataset.amt;
         App.throwTarget = -1; App.renderPlates();
